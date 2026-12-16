@@ -1,0 +1,1 @@
+import type{NextConfig}from"next";const nextConfig:NextConfig={experimental:{globalNotFound:true},outputFileTracingIncludes:{"/api/chat":["./knowledge-base.md"]},images:{formats:['image/avif','image/webp'],qualities:[75,90]}};export default nextConfig;

@@ -1,0 +1,11 @@
+{
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "buildCommand": "npm run build",
+  "redirects": [
+    { "source": "/en/contacto", "destination": "/en/contact", "statusCode": 301 },
+    { "source": "/en/soluciones", "destination": "/en/solutions", "statusCode": 301 },
+    { "source": "/en/como-funciona", "destination": "/en/how-it-works", "statusCode": 301 },
+    { "source": "/en/resultados", "destination": "/en/results", "statusCode": 301 }
+  ]
+}

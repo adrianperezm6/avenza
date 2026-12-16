@@ -1,0 +1,1970 @@
+{
+  "asset_version": "avenza-walk-v3",
+  "note": "Encoded only from v3 cleanup PNGs for review; no visual edits. AVIF quality92, 4:4:4. California scenery retained; California tagline removed and door number changed to45. Palms retained after failed trial. 121 scroll-driven frames; no native FPS. Suggested cache key ?v=avenza-walk-v3.",
+  "files": [
+    {
+      "path": "public/office/frames/desktop/001.avif",
+      "sha256": "1c43769dcdb91482a8f93c50388922188306e40c9d82be9436d53843b712725b",
+      "bytes": 294576,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "55e23e78f71e0a8c8f0718f9c90c7e6a5df67adc86b98fd1db00137a6e34932e"
+    },
+    {
+      "path": "public/office/frames/desktop/002.avif",
+      "sha256": "2a14a3963fe08c0e8f147a3cc36eae790606d4ad300ad798b7d3e14c38f7734e",
+      "bytes": 288325,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "464b657d098c1a2b35b0d6b221b67ea2e31ce04bb31fd260f53be99795a05f01"
+    },
+    {
+      "path": "public/office/frames/desktop/003.avif",
+      "sha256": "df319bb3eef18403fc02c0da44ad43d0cd04a98584b826f22e368d659b506f4c",
+      "bytes": 283061,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "00cd8b5069f2f182f8c7986b78ad78d75d1a696f0dc8d0451efee175a1195d3c"
+    },
+    {
+      "path": "public/office/frames/desktop/004.avif",
+      "sha256": "6eab607c2a829a80489cc82ffc0911ada277b49ba9cfd88260f6e66f5dc90e2a",
+      "bytes": 281571,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "952ce4476edac98219072a865979615ff8c7e8f3f6b8105f4a76e9656eee1165"
+    },
+    {
+      "path": "public/office/frames/desktop/005.avif",
+      "sha256": "12807ead7b6f0cb08599bac7d6fa1f3d40cd0f66ccf8e68eb8e2542e4b71dc20",
+      "bytes": 280665,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "6c5b2face650b155aca17b19ca7b51221fd79b1f1eb497184c08b03a48e67a7d"
+    },
+    {
+      "path": "public/office/frames/desktop/006.avif",
+      "sha256": "aabafe06294979ea56779a0a2b07ebd35451f38ca9c544d8d7bf672edeb43c25",
+      "bytes": 276533,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "67957b82275a02a1871c304eb27d49779b8ab6276dcd946acf53183b936383d6"
+    },
+    {
+      "path": "public/office/frames/desktop/007.avif",
+      "sha256": "d17bf5173f68b75a10aca3e884ea3b9d64fe14852d25dc93f59823bffa2277a9",
+      "bytes": 272758,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "feec6e3998e4ae0e7e17be26cd3f6d09426e5bcd289dac065e82bc6cf58b8418"
+    },
+    {
+      "path": "public/office/frames/desktop/008.avif",
+      "sha256": "379cf4c7bd2c595f1141820930c4f4cb8a49ab8739153a19a8ed5301b924688f",
+      "bytes": 272023,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "c039a67f51574959beef5cbfd28e34744d1194c29cb6736ac9709b0035f877b8"
+    },
+    {
+      "path": "public/office/frames/desktop/009.avif",
+      "sha256": "36f10a66c31e3383b16eb6e83611c27ea90ff1960ce9011191cfa7b1555d3a70",
+      "bytes": 270371,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "0c4a73fa2bdcb171ccd071910b2d8d509b177693c4b465ef92a09ad2c0ccd82b"
+    },
+    {
+      "path": "public/office/frames/desktop/010.avif",
+      "sha256": "0059c95dee7870484045e0767333a5557862a1c0b3321609ced4ffe8ecce2450",
+      "bytes": 264479,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4f781712a794f8af3cd8861f00da5bba6859a6f76dd67bd0c13a09d2691b3d07"
+    },
+    {
+      "path": "public/office/frames/desktop/011.avif",
+      "sha256": "5fdb0ebc23d3ce7eab56062c5f6d5de5bd5f5ffdaaa0ffdca6c772d289547e9d",
+      "bytes": 262313,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "8e2f7398ffb90fc6255abd85498186a703d929e66a58820b1ebe32f86ed8e721"
+    },
+    {
+      "path": "public/office/frames/desktop/012.avif",
+      "sha256": "6d8178b3733c12b4a7dfda2c42bb4788b25815b84ac266071e4be05e09667e2f",
+      "bytes": 261645,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "3b059420148419286e68397f293c3ab13a25ce686bd3a23cbe58fa2b5b007ed1"
+    },
+    {
+      "path": "public/office/frames/desktop/013.avif",
+      "sha256": "75c8e7a30572584fb77fbc6c8c0e891b57a4c71d524c183ce53f89ce13dfdaca",
+      "bytes": 260066,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a0e3ee9b510653d4cc131c3694a2698045cc1ee4aa10ae27d36bc6a2e40d0b6e"
+    },
+    {
+      "path": "public/office/frames/desktop/014.avif",
+      "sha256": "46e0f7f133e357c470c02672e3f675985d444615e51706079685f81f6d1e4719",
+      "bytes": 254883,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "3b0f713db45b108605144033dbdc59aed879b803785e856342a93940210ab651"
+    },
+    {
+      "path": "public/office/frames/desktop/015.avif",
+      "sha256": "e415be4d8f483b72f26dd5c53e173f1f64962ed63c8f44bf038bd73757438fe9",
+      "bytes": 250088,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "f0b9a6a8d8638d9712af4b121b3264792b5669303236832bfd0862c5da5c0828"
+    },
+    {
+      "path": "public/office/frames/desktop/016.avif",
+      "sha256": "98df81fb364ea5c8f21ed35e5190ac762f4528eeb03f2e8207355fde536d6175",
+      "bytes": 248241,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "b0d1fc1ffe750e9fc5a556edeca502e87fe2e0c7058757335b5985a4acb4edfa"
+    },
+    {
+      "path": "public/office/frames/desktop/017.avif",
+      "sha256": "eeaef213b3f28538df9db64cb301e0d11d5fbbc2f43218fbecae157986840a38",
+      "bytes": 247577,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "023dbc36c35cab7cbc2a12ad7934fa90cbb39ede2748e17e45080066bfd7b4d8"
+    },
+    {
+      "path": "public/office/frames/desktop/018.avif",
+      "sha256": "9b771fc01c625d1b430e42066690b5cc2b9360b5e265d5f29ad0522080e6dfc5",
+      "bytes": 242860,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "f18645fd8ebedc820c31bef47f2c3e0430aa7f58d769770ed9076b91672110a0"
+    },
+    {
+      "path": "public/office/frames/desktop/019.avif",
+      "sha256": "a4d1678e2235c610895e3480f89aa44da7e6b09335d42a41e9afc3df30706f4b",
+      "bytes": 241714,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "61c75b3fecc91471fed5bf325c52d87a1f48ad5e2ddb06c44a3e8e327e3f42da"
+    },
+    {
+      "path": "public/office/frames/desktop/020.avif",
+      "sha256": "88ce68cd89f04626f973e1a710155ba7f21c4f7e31ee6464f340d74990f0c798",
+      "bytes": 241466,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "8d221aeaed294d7f956c3fa0badb3f6bf6afa49103713d3100bbacb3fba0c4ca"
+    },
+    {
+      "path": "public/office/frames/desktop/021.avif",
+      "sha256": "e6b8e2e08d5d44e5a07e336a50be02ea71a0df1bd841320e2d787fe0c0d1afab",
+      "bytes": 240573,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "f830102ce60630fa037bf06988b3b96179f79b7fc66692801c6adc87032f5fcc"
+    },
+    {
+      "path": "public/office/frames/desktop/022.avif",
+      "sha256": "3c4e2a71cd34db7c185e4107440f0e3d407cf843583bd94292ef93c7184ca56e",
+      "bytes": 233893,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "9120d79bb410a54d190cb6acaa7f056c83ad1d1faf2ca228629b903e3be785ff"
+    },
+    {
+      "path": "public/office/frames/desktop/023.avif",
+      "sha256": "fb94596d56369ea6993f999484774f4208573aa3c9db49233086d52c0be73570",
+      "bytes": 226673,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d36d91ea49e1a9d03404e76ae3324fc2601f95a1181da636d5b0987e4cabd6ad"
+    },
+    {
+      "path": "public/office/frames/desktop/024.avif",
+      "sha256": "7a9f8b186cd78cbd65818ad65899d472128e543b119d5fbcc2ae5af4c3608ebd",
+      "bytes": 225680,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "3c7832fe0e31a9e58db6108c4d51a85916f56b8db27a1ece4f8454662d759c9a"
+    },
+    {
+      "path": "public/office/frames/desktop/025.avif",
+      "sha256": "f92009cc250b5d7ccf0258e9dc231536b465e272c2bf4ae9c21dc077158cdb1a",
+      "bytes": 221258,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "58fa563ce87d1f62c2085bd9a2cfedebda99eab54274418caa1bba72f9e0a67b"
+    },
+    {
+      "path": "public/office/frames/desktop/026.avif",
+      "sha256": "63f044b4d0b7a868a99071224bda9e1921a96cf165edd5de4c365dd55551985f",
+      "bytes": 215822,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "be744f9a5abc6cc834315fa8af864cf87ce3f0bb4e6c066e0db918fa88a31f03"
+    },
+    {
+      "path": "public/office/frames/desktop/027.avif",
+      "sha256": "44041d6f486058e4e994260646349c6a3e775055366966d3a7d4ba0e8848d54d",
+      "bytes": 212589,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "6e8c0052486a6fdab9fc272eba81a1d8ff4a91d0a2525ca86138908a947f5dea"
+    },
+    {
+      "path": "public/office/frames/desktop/028.avif",
+      "sha256": "f008c34b446b1ff958afe20ebac5009113b7e5fbb5c843723a1dfc0224a44965",
+      "bytes": 213813,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "fe12c745710ab2e07974364992976680ae231b5f31976ded9d18b35c59ba289c"
+    },
+    {
+      "path": "public/office/frames/desktop/029.avif",
+      "sha256": "883a3672b2ff6e3b5ad65220be04f5447394cf9deeefe28c5cc97cb2eec854d0",
+      "bytes": 209855,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4ace7f428270f710cea654b8117206d35812b7b89bb187252b78e3db3c34c02b"
+    },
+    {
+      "path": "public/office/frames/desktop/030.avif",
+      "sha256": "1739eb7738f71e9615c079f7c50186841b1a2192bba91de6c325de5281db8d42",
+      "bytes": 201898,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "27cde864823059d61b27a6e4845e9ab4b0753e8a83cdf510917fb283def5033e"
+    },
+    {
+      "path": "public/office/frames/desktop/031.avif",
+      "sha256": "a48415bc30535e09d701991d98e88363a06d889ad01d095d7f2e92d5477c4b65",
+      "bytes": 200518,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "e62adce3cbd35e89185c910b8c405569dda236c867ced7a4e3e6be8160c1ec40"
+    },
+    {
+      "path": "public/office/frames/desktop/032.avif",
+      "sha256": "2429bc6f8857460e05ed7ad68fc7cae2ccad7638951b7996eba47bb0a4f6d482",
+      "bytes": 205483,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "274872ce5b67c444f47123dc8a88a59cf4552729462cb71301f0728c4638a31c"
+    },
+    {
+      "path": "public/office/frames/desktop/033.avif",
+      "sha256": "b04e2d981e25cb9337335a550d62310a43a671aaa3e1490b8bc4d330385dcb37",
+      "bytes": 201757,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "7eb2f5cf790c9ee24aed9412d041d4073b8a2671b9b938ea42c17db9de4c0b06"
+    },
+    {
+      "path": "public/office/frames/desktop/034.avif",
+      "sha256": "b4321063648b62083a31de6181242e670cda80660384573cb5ef1d86756b2741",
+      "bytes": 198516,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "641473758db0ce28a725aec096b642c19fd52a3b9329107381c9a7a24369e1e6"
+    },
+    {
+      "path": "public/office/frames/desktop/035.avif",
+      "sha256": "f7e9d3d26144dc246f81ed38f615750515ccd876eb196254aafcc9ad0bc3fece",
+      "bytes": 199099,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d9749377bf87fc31a8e1cb96ae82950c03e24935dc8e9c3d750820aaeefd5b96"
+    },
+    {
+      "path": "public/office/frames/desktop/036.avif",
+      "sha256": "d09830219a25aeead53689061af505e69a617da107ce0c2b94a936e94ea30875",
+      "bytes": 196089,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4af4f5549d9adb3968d1f56076e4f40a8fd08cd78f150e7125cafdfc3d03cf49"
+    },
+    {
+      "path": "public/office/frames/desktop/037.avif",
+      "sha256": "e95e0055fa8b8af9819bb7516b2cb49aca8dd88f9ec6fad8c2e2475a61bc6c26",
+      "bytes": 193251,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "5a69cc21ba4bbd2fe9620e4cd9ac7a34e31769c93656683312301ee38d4f5d7b"
+    },
+    {
+      "path": "public/office/frames/desktop/038.avif",
+      "sha256": "ef5cf9efd2d337ebbba508c702238aa7c352b3fcced17004df7e19648f27ae2b",
+      "bytes": 183852,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d4b02c51dd593fc8cd28ef69be18ded31aa1fc135429d77cd35471073e11062d"
+    },
+    {
+      "path": "public/office/frames/desktop/039.avif",
+      "sha256": "5fa7e4a3725a45163fbeb1b4d257a57206baaf2e4537c7fc1ab9c090db5e7c6f",
+      "bytes": 183228,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "ecaa8cf574dcbe474d7ebc50c00c31fceb03cdc4b5835526e5997ea2d504b07d"
+    },
+    {
+      "path": "public/office/frames/desktop/040.avif",
+      "sha256": "d6dcca2207166e7216282bea55ccfddbb7eb89bab0b3ac119ca921770d59ac55",
+      "bytes": 181095,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "cfb773527409099d0b3e9725acbd6576e91ce8f3c4682feeede59ac3551d0231"
+    },
+    {
+      "path": "public/office/frames/desktop/041.avif",
+      "sha256": "d89b53d76e1278baa0abeaa34340046265980b299408301c2b45385ef31860d5",
+      "bytes": 172764,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "9269973a54ee827850a78be0fc1635a845e9869231d866bd6bb41197165ce78c"
+    },
+    {
+      "path": "public/office/frames/desktop/042.avif",
+      "sha256": "31ce51e3b5bed21a6c0e1fc8f97a3c0e0568120b24558011222ca550703df747",
+      "bytes": 163096,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "349cc4f95c1b27221ac5115214de42878b457ae388ad2755adb756644cccc0ba"
+    },
+    {
+      "path": "public/office/frames/desktop/043.avif",
+      "sha256": "610e74dc3a1dcff1681628f8193d4746909565c1875837155cd5a1ae6e8f537b",
+      "bytes": 157549,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "c7e5d1663ac355a986ec37ea3eeb5217019d3910f1e2ce5a1c9ee9186845c76d"
+    },
+    {
+      "path": "public/office/frames/desktop/044.avif",
+      "sha256": "379368ba2dcf74726b64ab339b2d26937304912b8010aba2cbde1428eb3b012d",
+      "bytes": 157896,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a95d5bf5678fb37de2d3f0a837ff178ba5b4036e9b401c58275ba0718f6c0bda"
+    },
+    {
+      "path": "public/office/frames/desktop/045.avif",
+      "sha256": "3b26d808a44803e84bca5969e2fb4b28ba45dd5e45e1a485cebbba762a6f4369",
+      "bytes": 157915,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "42566fcc67d70304f94bc5a86887783462c384bd11abd6a2876e91f9c2a71b58"
+    },
+    {
+      "path": "public/office/frames/desktop/046.avif",
+      "sha256": "718c96d19c5d3b501a81c54e92f0e6b49ee75b993037bb161d007a880e6265ca",
+      "bytes": 157497,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "63864e69df79735a89d2402f5beed863247444befed47ed9d21db6180ff80543"
+    },
+    {
+      "path": "public/office/frames/desktop/047.avif",
+      "sha256": "02147ee584f7ca8a6183081d8954bf73fd6b8ddf114fac2fc42a12856bd28314",
+      "bytes": 158884,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "cf3173e65b9ba83f85aa2466b916bd153453e3a4847a5b05c7228a90364dfa83"
+    },
+    {
+      "path": "public/office/frames/desktop/048.avif",
+      "sha256": "b22e6aa41cbf764d469797e57d4a166ed8638e8a1b44aa401c88094872f0e750",
+      "bytes": 157621,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "bcf6d5e30c289416abbd9294d0f82ed81338b1043958279ae6d201d9474ab5e8"
+    },
+    {
+      "path": "public/office/frames/desktop/049.avif",
+      "sha256": "b8e1cdde6a2dfda57560d1192f9fe4fbfba86de870b1efc94e84b88441f3104c",
+      "bytes": 158479,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "06968a1847b36a463519dcf0028a1e6b5349697f006f18dfebe88935da05be73"
+    },
+    {
+      "path": "public/office/frames/desktop/050.avif",
+      "sha256": "1fa109d41e54cbea64b5b33f61d281f6e2081ad6bb2f89510610eb13eeaea54d",
+      "bytes": 158769,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4368a2c588749e3eec1f8856d89e138a3696c8417827a317eaddc31aae5323cd"
+    },
+    {
+      "path": "public/office/frames/desktop/051.avif",
+      "sha256": "945f45aab35a891e29d4fc369a93c48d9b0826296742e0b44854275b3adfcfe7",
+      "bytes": 160802,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "8f8f7e8c5ed7bf6126a41583a2963e555169a9d74ba70033797031139700f2bc"
+    },
+    {
+      "path": "public/office/frames/desktop/052.avif",
+      "sha256": "5426de7e6341030a31db733fd2d04239a0b4f647bc90d2f133496ceb4f7ec8ce",
+      "bytes": 131792,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d6f04ef173267253c64a16cfa0daac63b1b82164991242ea8b7a8e67a11362bd"
+    },
+    {
+      "path": "public/office/frames/desktop/053.avif",
+      "sha256": "c6fbfc65f3c3f1bb0b43e2184b15c1916c6037956ccc3a4523ade487fbbd776a",
+      "bytes": 161024,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "f9d0e28becc03d68f331177c9cccf8c5aaf59a74d80780075aa36ac755e1548b"
+    },
+    {
+      "path": "public/office/frames/desktop/054.avif",
+      "sha256": "a7688f92d169e8fb5589846e5c82fac2fe7edc93bc0f7bd99bda5b8267f23445",
+      "bytes": 161904,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "60de926881079921274f5b5e0ddad0c5124ca7f76646e4817e97e6a043e5ad9f"
+    },
+    {
+      "path": "public/office/frames/desktop/055.avif",
+      "sha256": "0fca27a2bc057f6baec6468508525d7d39d49edf23304f3a9a8ddc1ec1bad313",
+      "bytes": 161352,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "b8480a0b6b1245199f47f8f95c0a34f6f1f7d87cf26d8feedbe96398edb8a67d"
+    },
+    {
+      "path": "public/office/frames/desktop/056.avif",
+      "sha256": "9107fa382fa1052a71acb6b2f99ea0084e10a9b8dcc14a3354e526363922a57b",
+      "bytes": 159933,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "1fb68c0729fafa5c16999f846e7e015e90aa6cad569197154b9eb9d47b56cc05"
+    },
+    {
+      "path": "public/office/frames/desktop/057.avif",
+      "sha256": "40afe0f0a3ac4f1e91b9a853a36321ef574942c6bceea6a53b7e330b8f98f213",
+      "bytes": 131001,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "98879b5d5438aa98835d03989ab26d5d9988340fef6d2e87df798ca00d6dc240"
+    },
+    {
+      "path": "public/office/frames/desktop/058.avif",
+      "sha256": "daa4d5426a3f7ed85406483567938bee6e589178c772d88d06fb52e630a0f201",
+      "bytes": 127768,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "1feb39a21db1c4449ebca1aa1f051f455199973bf5735492719e03afbcf085c6"
+    },
+    {
+      "path": "public/office/frames/desktop/059.avif",
+      "sha256": "acb977edd8170a6c5ffd2c6a45fbf01ab9322848f84718ae281502aefa20be9d",
+      "bytes": 124298,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4f73bd9a0bcf592cb5e812c6294a2e070b1220119f27bdf8aef6f5d7d86fc73e"
+    },
+    {
+      "path": "public/office/frames/desktop/060.avif",
+      "sha256": "40174c2cee37fa56fb13bceb45e402e802af597ddefb525d5e5962b631e45faf",
+      "bytes": 119901,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "5ed926fc9e1ef80cbbc93124bbb1848757912b77b148cbc8c2e842077a72418c"
+    },
+    {
+      "path": "public/office/frames/desktop/061.avif",
+      "sha256": "8b7e417a98347e723af1b352c532e96a5a0f026bae7b2907fc49061d25c846b8",
+      "bytes": 119284,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "2176051a4c0fc433772727446f20045371810773209a63bf795a04e9008c7223"
+    },
+    {
+      "path": "public/office/frames/desktop/062.avif",
+      "sha256": "4a96ec2b6e9247979ec7fa4c7af18b83a57948a1c00dc80b6fbd92c526227bf9",
+      "bytes": 118493,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "f8c45794f3e942e899a012d46e51f3dc586ea55fd53cb84976e16e7165ad3eaf"
+    },
+    {
+      "path": "public/office/frames/desktop/063.avif",
+      "sha256": "457fab2d725b34f5281a3d2fe28150cfea7adb1eb2391d860429f5b1eb8aabaa",
+      "bytes": 117145,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "272e4ad030ee46d436a122f76d3af63cb669b285eeb0ecf620e0caa1de5d84d6"
+    },
+    {
+      "path": "public/office/frames/desktop/064.avif",
+      "sha256": "22bd9cd65b5ed53687b38e2845625bf0722808f7e2b958b6da4a5a0a9cdb0351",
+      "bytes": 113994,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "252de237e3be1e32fe39d314519cbf39368a4616edf0c145cc36067d444420a4"
+    },
+    {
+      "path": "public/office/frames/desktop/065.avif",
+      "sha256": "9da7141aa1893d49eb4460d8854b6404a13ab2022b786d9b52c87998bdc4640a",
+      "bytes": 115786,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "553079fc7054aefd5356e197a2732bc14af1325ac981cddef1844338887f09c4"
+    },
+    {
+      "path": "public/office/frames/desktop/066.avif",
+      "sha256": "5ffd443f23ad402085f1d476b67facc22c99ca33ccd94131410adf112ca2222a",
+      "bytes": 114707,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "666bfba01068dd0e37aca3cac46a8b64db5d52aef718db15319c44ba2d16d65a"
+    },
+    {
+      "path": "public/office/frames/desktop/067.avif",
+      "sha256": "9e9ffffd37d7b5b68cb438f5d3adb47996cb06cc780c820837196446286d0be2",
+      "bytes": 113846,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "6cef34d5223bc7d5d21d86cfba22bb19a1b449559906d3439896d2e295672781"
+    },
+    {
+      "path": "public/office/frames/desktop/068.avif",
+      "sha256": "c7591bb71d379cda6f8b77fba71cb2ae64f614a5b38fb49eea9728a4bf531d8f",
+      "bytes": 113819,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "24e87b51903dabf8f0aae25b449017467e75a93956b0fa64a5a8b2b1a15731c0"
+    },
+    {
+      "path": "public/office/frames/desktop/069.avif",
+      "sha256": "c69584b8606d011de85e469249ce6b0f28e1c9f928a295f889bc0051bb4a6f61",
+      "bytes": 114595,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "07eee00c2a37dfa31832687e65de0a7418f0e26d42562e456c684cbad2561158"
+    },
+    {
+      "path": "public/office/frames/desktop/070.avif",
+      "sha256": "a3e358fbfc6f9aaa864b6ade74544dbd6ef46cb6f13a1d254ddd4973fad3a99c",
+      "bytes": 113067,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "737d5334dca846fcb2219737684e62e1cc91438e0196eef3103dec4377cf6643"
+    },
+    {
+      "path": "public/office/frames/desktop/071.avif",
+      "sha256": "88321a723f4cc338fb52cbba4cbeb897b42c570a72f1ba14fd4367aebf6fada2",
+      "bytes": 113696,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4864bb67a758d923315b6042659ef8f7de5663bf072972d1e9eac08db5c19cd0"
+    },
+    {
+      "path": "public/office/frames/desktop/072.avif",
+      "sha256": "6816bf7b858092c8eec1d0de8cf7f651ec474d3c18973c1905f67e332c7c27eb",
+      "bytes": 118325,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "f793cef82b3846bd966953e73e9f053dea9b9adad622c787c261730f18670860"
+    },
+    {
+      "path": "public/office/frames/desktop/073.avif",
+      "sha256": "2ad753eb4498e9088f1748c40837d660e76a74bc945d4a80c91b0fee8fa9a64e",
+      "bytes": 119624,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "e1f5bc7afaf46d41e1a66319e98fbdf40821e5ae0b418ad03988eff31f7f3f65"
+    },
+    {
+      "path": "public/office/frames/desktop/074.avif",
+      "sha256": "b4c476e419dc5deeb7db459d44dc943be0cd14b92ccacccca4dee0202346891f",
+      "bytes": 121408,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "1a0541ad718281723910f154b8db3b09e4875fd40af8638bf46408462af70171"
+    },
+    {
+      "path": "public/office/frames/desktop/075.avif",
+      "sha256": "3728e28b2211ec30c2313885b84e882c4971125cc6cd2e83abef13f2f4ba3e3a",
+      "bytes": 120501,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "ce8a9ffc971d09f47ca25d5df37c5b22f54c79376c8001fbd64c1c1cc05fbe9e"
+    },
+    {
+      "path": "public/office/frames/desktop/076.avif",
+      "sha256": "9889e1805e957a1a18100ca3a9c95138cecfb68a1121259405b1078bf017fd2c",
+      "bytes": 123548,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "ed9176388930817644bc0ba96dbe626df51ab52f5a7d92b613b7322f898d6207"
+    },
+    {
+      "path": "public/office/frames/desktop/077.avif",
+      "sha256": "cab3fd796629f64b641c2946fac8218f1d03b3bd6bb9aec4e8820aef6360f054",
+      "bytes": 124020,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "597d1768a48c2e9467812005302fc57ce546e1d594a09635de859c156af4f474"
+    },
+    {
+      "path": "public/office/frames/desktop/078.avif",
+      "sha256": "4a0f16be3abe8e54e4cedc137f8e7f580a5d035d99ef9021c075cc15d2c8c45d",
+      "bytes": 123447,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "518f53bf6a9cafae95b5906bdabf66d5d826d276db24dd42a7c2a9de1d9f859d"
+    },
+    {
+      "path": "public/office/frames/desktop/079.avif",
+      "sha256": "4d33ea694e36b817e7546c04d3ece16d8d283bba1b2671a106dc0d0a666b3eb1",
+      "bytes": 124792,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "94cc1e2a14c58ad58e903785597d37cb1cfb31325f2ed22de8cc86bceda7ff69"
+    },
+    {
+      "path": "public/office/frames/desktop/080.avif",
+      "sha256": "80e74c26594268619d335c4f76cbb7ed4b7b02ce0680dcf2118ae301348c1f18",
+      "bytes": 121772,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a457c65aaeba592316ff4cccbc51726573aab25f8fb3cbd605d367f99a326b5f"
+    },
+    {
+      "path": "public/office/frames/desktop/081.avif",
+      "sha256": "251c0c72b7e5c402de290f555e0c82bc3407afd7cad6841f4f7360a1d17ca05b",
+      "bytes": 123003,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "088cca5f3771815f9236f0a8c536d38635354b08c58239cdb39669f242d5062a"
+    },
+    {
+      "path": "public/office/frames/desktop/082.avif",
+      "sha256": "f86e4bec8361ba8425508a24cdbea0a7fe0db2a049e33fcc3e4b71681de9b8e1",
+      "bytes": 122733,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "dd4e46e6497b911402aba3306c2a29807f3893bca38734b71247c62cc8bbce21"
+    },
+    {
+      "path": "public/office/frames/desktop/083.avif",
+      "sha256": "f85df1f55c344ee3473ae18aa70ccae72ccfae01b751db50031bccb3a0422200",
+      "bytes": 123165,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "5273f96e560109e947c3cdb42680e2b1ab6453c97f87f2e553273de45a9c9bfa"
+    },
+    {
+      "path": "public/office/frames/desktop/084.avif",
+      "sha256": "2a7007276beb50b2d155b8ce3a290fd593db796b6dfec9720c5f99f822d5ad3d",
+      "bytes": 126236,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "e73c324e9be7d51d92f984cf2d16210f65a042f2299a8a4384a60ba6c339b4d4"
+    },
+    {
+      "path": "public/office/frames/desktop/085.avif",
+      "sha256": "d716a6df2d7df340f97d10a3b7bc63a8d5c5108dc8d08d80b15177d5bec4917e",
+      "bytes": 129727,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "32ee6f4939028ce06364ff0f18629a2e8dcf5b8a4bc4639e8c7e58767c3fae6e"
+    },
+    {
+      "path": "public/office/frames/desktop/086.avif",
+      "sha256": "b4d19f5a5968daa79b90199b21c120c2e982cbeffe3f17742cff9624bdc93283",
+      "bytes": 134740,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d3387cd7eddd63a892f31cd86bca6db1b1bfc716493756811651f4154d1fac1d"
+    },
+    {
+      "path": "public/office/frames/desktop/087.avif",
+      "sha256": "6cda9a7f717ef540a8846735535dc97b3668b67a886ddec474e287f54c17d714",
+      "bytes": 139964,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "40184b582b906572667d524f7527eefc4c690b1b6e4d43a8869b342e852e4c6d"
+    },
+    {
+      "path": "public/office/frames/desktop/088.avif",
+      "sha256": "ba46f04dcdfa534ffd9d9adf945c3261df5a61255601d7f31ceebe6841e75b98",
+      "bytes": 140568,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "276cc843e7adb434e1d0efdcaeae7076277d5bddb94c793cd3be36a66886daf6"
+    },
+    {
+      "path": "public/office/frames/desktop/089.avif",
+      "sha256": "f7edcadbaaedc038faf272422d58fa68ace5dfd19aecb9663a7345e54e8e9cbc",
+      "bytes": 148871,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "cd97c8cfd1abfd859187373c84459512d6f603fff5e28317b1125518668af056"
+    },
+    {
+      "path": "public/office/frames/desktop/090.avif",
+      "sha256": "9260478738ebdcc7a37e1affb364f7780fd8a815c7c72000df9389b3e0832a19",
+      "bytes": 158437,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "86674e810350409e63182cc623872abde7387ff1e414abe7fba6f28714e44aa9"
+    },
+    {
+      "path": "public/office/frames/desktop/091.avif",
+      "sha256": "27ec9fd0a9e86a83cb9adf702c58f2bc3fc3d4cc43e69f689f6b633d12cb9735",
+      "bytes": 203526,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "8de547535aa7584c382d321bc9894ea5b6f2b7690d0604031bb09abed5d40d67"
+    },
+    {
+      "path": "public/office/frames/desktop/092.avif",
+      "sha256": "681ea665318d05f37506016a7711429853edfaa079e523952b56e9ca4a32cef1",
+      "bytes": 215250,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "06fc038ced266c95f8d27dd9b67a8daffe0db7f89cdbad4389ba6bb130fdb392"
+    },
+    {
+      "path": "public/office/frames/desktop/093.avif",
+      "sha256": "f0366c7ddf0717ddaf86bec48a294a36bd0b6a95b236ad9da442499806a3afff",
+      "bytes": 219412,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "7618a1161f5904c8e4772c20fa54017bed5c9e06fc939dc4c6072513139f49c6"
+    },
+    {
+      "path": "public/office/frames/desktop/094.avif",
+      "sha256": "50afe184bba0869f7ac795b7c5dd79f9da2175bd8bcd229047fc8ad7740b8b37",
+      "bytes": 220563,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "450806f22b0933596e361d8765f6626dfd980e2063a5740e6fe62136ca1bbeb6"
+    },
+    {
+      "path": "public/office/frames/desktop/095.avif",
+      "sha256": "96a8b4592824d9fbeb117a0aaf8e18f0fda18d59f8333c6a5441fc53e63bbc3e",
+      "bytes": 227507,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a136f131c519db91234313ec0cc426520e12c4f62ab49089518b9ea2c8debf5b"
+    },
+    {
+      "path": "public/office/frames/desktop/096.avif",
+      "sha256": "31a7508ea1c6032d3553af591037f8cfabfa60c487b8c2b88fff7b50a61b8218",
+      "bytes": 233263,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "bdb1028041e8026f4ef0c392082a8c11f21451be239be605399e2ea4a5886e84"
+    },
+    {
+      "path": "public/office/frames/desktop/097.avif",
+      "sha256": "0a6177a8cd757215b26c52bd3ec94d2c04fd731deead70cf7d6b51e72ccfff3a",
+      "bytes": 238791,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "2d502c0d8d98ea7e3bc0d1215c20027d5c2006770b412f21bce9cf5ba3fba8db"
+    },
+    {
+      "path": "public/office/frames/desktop/098.avif",
+      "sha256": "09bcdc43183fab8d81d4f3160674c622fb594bbb1dac25d4767a8586722510bf",
+      "bytes": 242536,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "0167de986e2082e7ded547984a1f893437f8f0214067e9852d634e4c958dea6f"
+    },
+    {
+      "path": "public/office/frames/desktop/099.avif",
+      "sha256": "9401fe993446f0f0a430076a0b6ac3bb4b9b6bd1146e444cbbf1ed95d7dfc079",
+      "bytes": 249424,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4919104cadf87c7a44ecfc8f4455684b01261c60c524f2c2d1a945d08fa826c3"
+    },
+    {
+      "path": "public/office/frames/desktop/100.avif",
+      "sha256": "263b6f5148efeecdf018677a69bb00d6f89a5db1bff6a0c1814823bd428a3ba7",
+      "bytes": 253990,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "9af8fb26a27dc54b3a4d94b3b441e2a54f3f4f02d4a7ccbf527c3c1669c16170"
+    },
+    {
+      "path": "public/office/frames/desktop/101.avif",
+      "sha256": "5b0013392f600c4f1ce84ad7682567409e2760ace12918d1d5c3b69d62c9e733",
+      "bytes": 259101,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a407e45032e22be31e8677f4f235dfe2a576832c5fb268ac2f14d55a50a4782f"
+    },
+    {
+      "path": "public/office/frames/desktop/102.avif",
+      "sha256": "830e8d09200934dae5f37148802ed3d7e0fa0bf845d8e884043bc0cda8f982e5",
+      "bytes": 268994,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "da3276bcd0c0b9db43fb6ca7c2b9c0e4b0a578925509c01738fa99d755553e54"
+    },
+    {
+      "path": "public/office/frames/desktop/103.avif",
+      "sha256": "a8ec04100fcee3746851f0b38ba9484342ab6e9e3155c74143e037f414b02965",
+      "bytes": 276903,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a94fdbbb7c113c068225fe2b40c09ed0191174c7ffc2eadbb8635dd39098e3d8"
+    },
+    {
+      "path": "public/office/frames/desktop/104.avif",
+      "sha256": "fae6a97c15542f969f51a78adf9281d47f4d58476fe41e0ad3a47193ac40d02b",
+      "bytes": 283656,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "598f5882699639f583edfba9378c166054c147182fc10fe6eab20cf2ff9c7547"
+    },
+    {
+      "path": "public/office/frames/desktop/105.avif",
+      "sha256": "bd4d0259702ed3d7c98cb696b37e7c222acafebc0b6c4a584410df52f8275dce",
+      "bytes": 295722,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "89350a3fe5bf137756bbd2e92c89ffb7e1eb9511e18ac80f2c847d4763591d76"
+    },
+    {
+      "path": "public/office/frames/desktop/106.avif",
+      "sha256": "b3a79324a005fa08df0edcb6af5dac4a46b06249dad18acc4bd293eb680a4719",
+      "bytes": 305948,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "a6f0d98e6716daf965318607c00a2f882e053d18b063c69f94754f8ae486b4a6"
+    },
+    {
+      "path": "public/office/frames/desktop/107.avif",
+      "sha256": "94bf361fefb0b06b0b14abe1aada9a1bf61b36b9a7ce5f77b93e8a06a06e057e",
+      "bytes": 315795,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "b4abb9b0980cd9a67103eaeb76b431697a6829b8134f8af80d3e28e2b66cd35c"
+    },
+    {
+      "path": "public/office/frames/desktop/108.avif",
+      "sha256": "8205d5c821489712a913ce0a67f9bd0309dfafd713cdfe8599323ace386d7cee",
+      "bytes": 324592,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d5fb2c0899bb9d3ea8f90ed08fbee15b1e55f69d6095a2076d71cef54fdc6d2b"
+    },
+    {
+      "path": "public/office/frames/desktop/109.avif",
+      "sha256": "2a539df8585a05603bd58f28d84058c6d3f29b0f0937a1211ad9af95061672a0",
+      "bytes": 328610,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "2b443db7eb1610bfe7b078b2ce1831052e8affbed39d725b08b10325b49e7e50"
+    },
+    {
+      "path": "public/office/frames/desktop/110.avif",
+      "sha256": "bb087dd49afef6266c524e79b4382f8d80b38494a87ae8dd5849b4b3c2c7615d",
+      "bytes": 333052,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "2c57e398ce411d9d700f0e6e91a3a133c01d92409fbe1179780ab166cd75453f"
+    },
+    {
+      "path": "public/office/frames/desktop/111.avif",
+      "sha256": "fe4b3b0510462ee8cf7c35b5341dbfbcd5548a8eb09acba2eff3f37900a2cf47",
+      "bytes": 338507,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "93f35bed4e63d69350a4d78b543edf106958518299228829a80ffe07d8cf80aa"
+    },
+    {
+      "path": "public/office/frames/desktop/112.avif",
+      "sha256": "9ef16fb194dccbab96035cc4f37ae998e29f633d270bb2e715eb8db366a09efb",
+      "bytes": 345200,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "cf7563209ac9926e4224e8e15410e1f3809e24ae820899d249002d27dfa82dae"
+    },
+    {
+      "path": "public/office/frames/desktop/113.avif",
+      "sha256": "c196686199c44df094b87e68a69e7ad9bfdaa500ac92321cf202df07d5e74cf4",
+      "bytes": 348133,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "7fb8a741b0352137bf8b8e747a9b96db8baa3cc12daa83728f78218b2db6d31f"
+    },
+    {
+      "path": "public/office/frames/desktop/114.avif",
+      "sha256": "2f9e614a0d682ca9af7256c0b2f956acff61ba4bf64a273ea7f00911bd6c7b3e",
+      "bytes": 350803,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "237aa7cce7178570beefa593ca921e74b7d4d815a056138e012c5c625f4675e0"
+    },
+    {
+      "path": "public/office/frames/desktop/115.avif",
+      "sha256": "7fe3c4771288df3163364c39b4dde645eff358199d7f3045d7f44d7de8147f0f",
+      "bytes": 354118,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "d1bb4cfa935cb7288b2d6826ed27d9c6d9c0d45fd7fbe52b59681ecf2c0bd4be"
+    },
+    {
+      "path": "public/office/frames/desktop/116.avif",
+      "sha256": "f256d59d0e88f24faf5c8e9e6776b3d8ed543cc05c4a9e260d3575422c185162",
+      "bytes": 358042,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "5fa0ddc192c1530ea793d6fd5bc832dd62e4e18104287ed6f07a405f218eb1d8"
+    },
+    {
+      "path": "public/office/frames/desktop/117.avif",
+      "sha256": "685ffec6b5ffd0d9b8cb9dd1d6d8b6520bf79ae9f208f15989cf5316f684bbdd",
+      "bytes": 360087,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "7adc4cab30c548756272e5bf0d4f7dcf8c76d81234385f7ef647e703ec1daa1a"
+    },
+    {
+      "path": "public/office/frames/desktop/118.avif",
+      "sha256": "5a6f98a9b1cda69a184971c8909f10de7a426fb816a53c7edcca3e82043f2bbd",
+      "bytes": 359930,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "4d12f5535eff2f9781d92586f57031d7d75889826d21e3ffb470091a8d6a9a04"
+    },
+    {
+      "path": "public/office/frames/desktop/119.avif",
+      "sha256": "3e808e5bbe85d99f03e59f56cf4063439ed1ca2617c471954767380d23d39f4b",
+      "bytes": 361505,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "5bcb0cc14c98b3ac72fc474a4480899c3919e9c4ed8f11086b972d259f0ab0f5"
+    },
+    {
+      "path": "public/office/frames/desktop/120.avif",
+      "sha256": "37fa7b33e272bd3cbcdf55c9573515d5891db216ddff9b57dd8badfd7b7a632d",
+      "bytes": 363846,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "54f2750da2440412e6c932e4348c01ce918a43a8ac0ab4d9e15baf06fb112fcb"
+    },
+    {
+      "path": "public/office/frames/desktop/121.avif",
+      "sha256": "c3a5887d448990576130a906eb203b6cfbd6adba374a14d83160ef5909e0f04f",
+      "bytes": 368518,
+      "width": 1920,
+      "height": 1084,
+      "source_png_sha256": "86987097c7b306319a1de5a8f6d561d75ce116fb1ac29d67dc85d5111fb21939"
+    },
+    {
+      "path": "public/office/frames/mobile/001.avif",
+      "sha256": "d2785882803fcba8e9f94c0b15e2ac25cbd4af33bc3baa18596a7db71d60d027",
+      "bytes": 137082,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "61db4b4a401fa325da5c3eea3ea02743b83889ed01acd6c51da1babc5c8a7264"
+    },
+    {
+      "path": "public/office/frames/mobile/002.avif",
+      "sha256": "de06498b5d2d43948a39ba9d84bdf3c43ee9792607504023b5fadd4b8d0b6f4b",
+      "bytes": 134281,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "5bc82ad516586215a8b0f5623a30f9ecde95a39b3c2b7f30798ab5c4132ca4ff"
+    },
+    {
+      "path": "public/office/frames/mobile/003.avif",
+      "sha256": "034dbcd25b45998ba1a0880f4837abe43f28643fc42926a4e21c791c313de659",
+      "bytes": 131877,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "a6cf5027495afae1f28a7b96358ac5b1547f4c2cf056edfa05aad7d74c2c8bcd"
+    },
+    {
+      "path": "public/office/frames/mobile/004.avif",
+      "sha256": "9c383af7a9a986efe53031d19ea80dd58e52530a1d1a136aaf939948f07d6101",
+      "bytes": 130810,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "91cbb9f1fc800c1f16bbe4ef1e81bdf95a400d4db0bc88320546470d6ea70535"
+    },
+    {
+      "path": "public/office/frames/mobile/005.avif",
+      "sha256": "ae009aac2c6ef3d2eda2ec6e8ab7b68ae9fff88f0b5b64e6e50f8a6c6a677228",
+      "bytes": 130472,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "fd08d091212354bfc2fdd8ae8690fa3160b69a7fc8ec4d0985c7cc2ebab3a228"
+    },
+    {
+      "path": "public/office/frames/mobile/006.avif",
+      "sha256": "81507a63ba92c3d38310a33ebfb319409aee6c29f69cdf0a5d45476afe0b4f15",
+      "bytes": 129160,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "fba0d94a236d972e02d4fd6dc35e84c189e6ed490973edf91ad6f540c6ac8917"
+    },
+    {
+      "path": "public/office/frames/mobile/007.avif",
+      "sha256": "4da8c555dbacb1f663ca8ad71794302c0a13d616918fa722b53527aaf80d572b",
+      "bytes": 128688,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "e583752bad32e2d8a3c7bd4d2c0f4eeaa7fb6026a715579ac0cb9a82d129ffa7"
+    },
+    {
+      "path": "public/office/frames/mobile/008.avif",
+      "sha256": "8f118eb2ada0171719220695d2ede7868ab5e4551ad7a907dcdbfd97d8e5e727",
+      "bytes": 126559,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "33c319f2199d957e2e503b345b1372ff3040b49f3821ffacf3a329ced3ec6a3f"
+    },
+    {
+      "path": "public/office/frames/mobile/009.avif",
+      "sha256": "c7ff471f42733108f6a2a9d3a5fe7da94896a205824db428d40dc4ea4811f5aa",
+      "bytes": 126701,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "854b0ce6f82b142899b609f34256b2df97dd41cdeec876c2a12b6ec86702430c"
+    },
+    {
+      "path": "public/office/frames/mobile/010.avif",
+      "sha256": "b693510e3fd21ab744c708a093b02b0aade667359295a69b38fa55c6e0f04329",
+      "bytes": 124072,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "374dc5f2fdb82cb089beb5336defc6d0f8d248f7ecfdeb177a0155ba4f7970c0"
+    },
+    {
+      "path": "public/office/frames/mobile/011.avif",
+      "sha256": "6ff7826b5ec240e8b20435eda65a004669edd895401e72303f78e2dd83d8327b",
+      "bytes": 123262,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "260915a298d2d5196064a6d490e66e178b53e033d6fb612517283d6e86650cd0"
+    },
+    {
+      "path": "public/office/frames/mobile/012.avif",
+      "sha256": "41226aa4cb1a2dd322c3c8144e91ff25d772341db134f6eeaa241cafc76c55ef",
+      "bytes": 122943,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "86d14fb895336f8949fe2a1e0674f4dfe477375b255ff26e9c17fea9ab74e7a6"
+    },
+    {
+      "path": "public/office/frames/mobile/013.avif",
+      "sha256": "e5bca1cd17f2922dcb86485ae5007ee8b99a2040933adc6add3287607d209ae2",
+      "bytes": 122771,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "3db76a61e631a5e3073fdd1a731b18c2d419c41cd7bdaa0734b83ab1b3909287"
+    },
+    {
+      "path": "public/office/frames/mobile/014.avif",
+      "sha256": "b675bd92b6269f826c44c0bad378f69c2ed5503d6139ef40445514aaedac9eae",
+      "bytes": 120342,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "04f5334bcf8c126588849f1083233b32df20ae1c5357fcb9d106bb5a2c1b89d8"
+    },
+    {
+      "path": "public/office/frames/mobile/015.avif",
+      "sha256": "24986375d89e26ce560f8dc5b231443bb058b6554bcb991b6c27afc452b56122",
+      "bytes": 118268,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "f0270c1dccba28b3b043c301c21e5337ec2e539d4e6f361c2b07fefa1765ed94"
+    },
+    {
+      "path": "public/office/frames/mobile/016.avif",
+      "sha256": "0bb9d91a7c8d4ff9650a9d19d64edbfd5669b0c7b1c181400148c3fb19d901dc",
+      "bytes": 116648,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "2f7adad3dd28ce1ba3e79c3ca9c5e008504f0337029ecd3b17bcf8c742624f59"
+    },
+    {
+      "path": "public/office/frames/mobile/017.avif",
+      "sha256": "ff43b63b2e6cca45796a0464becaad6b80660d40dfc93df9122ecc8b02e97ae2",
+      "bytes": 115217,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ad0b2ffd31a29edd3f3e17604e40784b4eda209ae9301b7252d3e3b57ece9916"
+    },
+    {
+      "path": "public/office/frames/mobile/018.avif",
+      "sha256": "86616f40ee54c407a641558be8feea71f681e9dc04b73ea9d41cc0b653f9fd1a",
+      "bytes": 112243,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "6990e528dc3c2b965fca729cdc5bb9abd0133ed1fd4813f07daba13739b5b7d8"
+    },
+    {
+      "path": "public/office/frames/mobile/019.avif",
+      "sha256": "93a76dbfde2057de8e398a09e89f42625793c1260f70b969fd7db41ba8ccd69c",
+      "bytes": 111569,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "8ab4b95104fe1b69adf5435821e960e9a4e377c22754a39952935a92a68f0922"
+    },
+    {
+      "path": "public/office/frames/mobile/020.avif",
+      "sha256": "e0cbeefe54f0839c618f52ccbc3c0274a19a809de4279dec3ec36efbb2837abd",
+      "bytes": 110949,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "3a2ec196b020d8085b8b9d09392700be59c559ce0ca004c9cfffbbf7a507abc5"
+    },
+    {
+      "path": "public/office/frames/mobile/021.avif",
+      "sha256": "9e7e967b0fcd0abd48470cb5cc302b680746dfe34d970c40db985e91291269fd",
+      "bytes": 108995,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c968aaa08659635124671f8203d90832aba36184d7f150475899fa8234164acd"
+    },
+    {
+      "path": "public/office/frames/mobile/022.avif",
+      "sha256": "abeca5c1a5666d0fccc672e9eb227902fc7618f6e0959f6e356186b13ff5f6a6",
+      "bytes": 107440,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "afa205db552da84114aff7fc55b063bd69b6b9d51a217f0f692cf9c1b05e7ddb"
+    },
+    {
+      "path": "public/office/frames/mobile/023.avif",
+      "sha256": "5a5825739f204d22ae43f4a6833022df613eb1be163bf68289966922fd3bbf2c",
+      "bytes": 107122,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "e8b3ff2c3d8619b9d27bdcf3e2661303898dcd33cf4934a0a8aaddec1d576e80"
+    },
+    {
+      "path": "public/office/frames/mobile/024.avif",
+      "sha256": "77823fe59e0bb24458de7a4d7ef278ceb2108a3037d44578c0e6e0ccc727ba82",
+      "bytes": 107645,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "e5d5b0124f789f03a5d6aced514a6399e97cd135cd74d7567b1ea179475b2a04"
+    },
+    {
+      "path": "public/office/frames/mobile/025.avif",
+      "sha256": "87f210d3ae65536cb601db2a8d535d02cffd6b4fe1374a6f7c2d61ead1acff46",
+      "bytes": 107175,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "79dab83d07db238a6915f036935059520a3034677b550404ce30bae59175e417"
+    },
+    {
+      "path": "public/office/frames/mobile/026.avif",
+      "sha256": "28b0671aa710ee407a3d1fc109990127d177e8f58f1da218eafc9c75e87fc48b",
+      "bytes": 104024,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "5b5156d4734205b44a5c4a6ca5e908307d0e57847cbfd02e826465633356a54f"
+    },
+    {
+      "path": "public/office/frames/mobile/027.avif",
+      "sha256": "5fd65b336a657134c5be41d554962fbf22dfe6d99152b43757f2daf845eee58d",
+      "bytes": 102986,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d73c35279c387e516ab22d4db45d2e15f60c08216dd3871b1b1727e4f54f866c"
+    },
+    {
+      "path": "public/office/frames/mobile/028.avif",
+      "sha256": "dfc86d1ecde74bf4a704e49a65da61c3ecaa2ff400074ff4481f4f90c076f1b1",
+      "bytes": 103147,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "fa5e2006a6c28accc58a2afd515f44ad7b2376804837844f1a13d9c1de499439"
+    },
+    {
+      "path": "public/office/frames/mobile/029.avif",
+      "sha256": "e4c6948213bda7bb5d5c086136526dd6e9a57f16b12fc774ad3fd112df403aaa",
+      "bytes": 102416,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "975dc208d2b5139cd66f61c8786375ad98bdd080f48af419ee45ea4898f410cf"
+    },
+    {
+      "path": "public/office/frames/mobile/030.avif",
+      "sha256": "245b0cbe986f40b3b166897b7e42aa1fcf1924bd8bc2ab64fc0ea07e5e1f467a",
+      "bytes": 97414,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "37ffbd4f9c98058a68fabf1a473711bfb99dcd1f45d544f2cbd1b7d92241a86f"
+    },
+    {
+      "path": "public/office/frames/mobile/031.avif",
+      "sha256": "208aa62f1f943f7808232a0139df73db370d0eb92697dd36a7977d7c8ebb6cea",
+      "bytes": 95763,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "87bf333fb364b228f0ee2954c4d139a4d1f91da8a684abc78bd3af8548b7e2c4"
+    },
+    {
+      "path": "public/office/frames/mobile/032.avif",
+      "sha256": "5d7de467c4247776a5fbe663d644fb43ee9b2ab3110ea586d733a3c67c4498ff",
+      "bytes": 96284,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "b310187ac969563ee646b0858d2960486890feb7038449ea846ccccee82a25e4"
+    },
+    {
+      "path": "public/office/frames/mobile/033.avif",
+      "sha256": "33c7d6f90bccc4e48767be3718fe8a22673168cb1b34928c05698282acc0d0a1",
+      "bytes": 95054,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "7c1e0f088396f473e656817646604e7d02a65fdd4c85838906e80f1f2509c3c2"
+    },
+    {
+      "path": "public/office/frames/mobile/034.avif",
+      "sha256": "635b5446337b3cfedc0436daec0de9bf1a5d6dd119fb45986eec1984fb9fa0e2",
+      "bytes": 93866,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4ab2476f6db669d36f30a706588e6f47ada2cf5bfdc25bddf2d54cf03cf4ace6"
+    },
+    {
+      "path": "public/office/frames/mobile/035.avif",
+      "sha256": "742e646bcf0c03491322963681ad7f01e8f31d6c96622557003374807cbb5c55",
+      "bytes": 95411,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4181a4c32fc9c9d3d8f2b4b12b6d30058d88beb01781a7703ce07db68f4f93a2"
+    },
+    {
+      "path": "public/office/frames/mobile/036.avif",
+      "sha256": "af81eb81687f4aae90f605fc5e16b4bbc1fa70087bbbb5c0a8a1252e35ffeec9",
+      "bytes": 93914,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ba54001d359a96991b201540d9e31e2d9427951fdbbbdf19c0597604184444ea"
+    },
+    {
+      "path": "public/office/frames/mobile/037.avif",
+      "sha256": "9c879277f55f4d4dbfec61a1da2608c8214b24bb19b13dbfbf0a83fd78190a3f",
+      "bytes": 92634,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ef2dfdbde2633ad8ad22ad00c6d5141376fd197477d6d71c37be0bf8aa1b09ca"
+    },
+    {
+      "path": "public/office/frames/mobile/038.avif",
+      "sha256": "7e6aefee72fd1eab20386bfbeb52c618aec34ff353bd41a7e889d10c63c9e733",
+      "bytes": 89718,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c8ba595d7468fd1248ea69e5e3edb300665ce640bfd21dc9f97d09dd2f3a7e21"
+    },
+    {
+      "path": "public/office/frames/mobile/039.avif",
+      "sha256": "29401d82b34b8303ce387f675101abaec633f102f8b021514acf2bd5cf4c94db",
+      "bytes": 87391,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "1238f7fecbae2a44cb53bab1ca333a4426ab635d799299a75233885b0400b612"
+    },
+    {
+      "path": "public/office/frames/mobile/040.avif",
+      "sha256": "c8e11715a9f846378107eb66bfc7bbbc04569540efdcaf0538e552056c990462",
+      "bytes": 85038,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c39a55fba51c56e28711c93097afc45fb2be05db3d8d320ec23fee375d2a115d"
+    },
+    {
+      "path": "public/office/frames/mobile/041.avif",
+      "sha256": "b213fd95e16776ac29a0f90374e98fcbf03d5973b28c1d90ff411064b46cb13d",
+      "bytes": 80969,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "9be3df0b6d95e285481f3e4e5193b24bafb666d24446c4384448e7bc7babe57f"
+    },
+    {
+      "path": "public/office/frames/mobile/042.avif",
+      "sha256": "86f657541b58a2f252e56a1b6f21c3ca7b5d5974310fc7d4388b571c8670925a",
+      "bytes": 76526,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4643dd7e9d623d29fe3682d13daabaf629f0759e4d320c84002841eab7c9a6b9"
+    },
+    {
+      "path": "public/office/frames/mobile/043.avif",
+      "sha256": "0535f581cd8799c89a6f38c8e7a25a1e794938115ff8644560ade472233c9b49",
+      "bytes": 77820,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d82fdb19f9f48b8264674ce548a73c14c25e0d4cd89fabec2d1566e75512370e"
+    },
+    {
+      "path": "public/office/frames/mobile/044.avif",
+      "sha256": "3f650598fa0381e749a1d004b3953dfbc44d86d2202e601ebffbeb2879c9c239",
+      "bytes": 78426,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "9c8dea5e0361a0eae65b3db75ff4e7bb5fa77ff1204b9b96c69a9ed5242fd515"
+    },
+    {
+      "path": "public/office/frames/mobile/045.avif",
+      "sha256": "535de75e45d96711471305521b83bc8fe476f91bf7d9a921f889e82438c98083",
+      "bytes": 77320,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c27d7f46a7321bc4cde88caa33c67874959d7b1ab4574dd89f1b6e14e52b53a6"
+    },
+    {
+      "path": "public/office/frames/mobile/046.avif",
+      "sha256": "0878d511f6e64ddc6de921e8c2a24ea90dba01b63d95bcc2297f3b14a027c258",
+      "bytes": 78364,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ca25d0432d95349cf5e84628edfe3d2c60b6e7476b0216b18a0e140de7cf26c1"
+    },
+    {
+      "path": "public/office/frames/mobile/047.avif",
+      "sha256": "94d21abbef4d5a6d754df2ba27f8f0150ca42d33e0f7f622645edab7c9c72288",
+      "bytes": 80724,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4091bfb17629ad9d12af4af479d3d329e69b61fce941722372f4476340437a9f"
+    },
+    {
+      "path": "public/office/frames/mobile/048.avif",
+      "sha256": "85232024769e906aff17d5aaf70f7cb739a6101718a5c6dd7c3f34bdfe65cd8c",
+      "bytes": 80683,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "a1449e15feb49c59f6751d51654439cd6028eb9556459ab506248929eab0c4f5"
+    },
+    {
+      "path": "public/office/frames/mobile/049.avif",
+      "sha256": "43431e4325f3948d1de9876bc879a675ca72c9ed55c54e8cc726b3cde1d59224",
+      "bytes": 82080,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "0e5c6382c62b46f5ed36307481fb920d8515e6e316968d4497d64dc41d81d929"
+    },
+    {
+      "path": "public/office/frames/mobile/050.avif",
+      "sha256": "387c25c50a8822fe81d656f7964ae10f65db2202eae34f24628302a24550251b",
+      "bytes": 81103,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "b7c0dab5b068e220d2a5ffdf30af3cb2a453bd9109f6ca044572af5d5a948f0d"
+    },
+    {
+      "path": "public/office/frames/mobile/051.avif",
+      "sha256": "3b6fd4a2e886f5bec9b8e9f0004f715f6c291af4aafb3a8bf20151251609cd14",
+      "bytes": 82997,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4684455e4f925f70faa4b96f22255cc7e1b54bb7d6687cf185484d755f2666b4"
+    },
+    {
+      "path": "public/office/frames/mobile/052.avif",
+      "sha256": "74fd70665231c8bcfcd27b5d6e22539c22ce43d2564e39fd1f071a503270c67e",
+      "bytes": 86829,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "52ffdba77a251ebef53e8a2d49f74baeb0f5602ffa0a88b6d1f0d490cb1662a8"
+    },
+    {
+      "path": "public/office/frames/mobile/053.avif",
+      "sha256": "2a9bd05ce56cf974a54a7ddc3dbb90f5f811243c2c3be25c2e1b88df28934b23",
+      "bytes": 81696,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "a4c34d30ab1c7403e6234b3b320ca5be7b2f993b046b06ced990297ac4e03371"
+    },
+    {
+      "path": "public/office/frames/mobile/054.avif",
+      "sha256": "0e300a4062615e0b98886f3ae86a42e8c912b19a2c774300b6d73a9897107095",
+      "bytes": 80313,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c13f4aca3e32009d39494e345bdd2d34ad045292cb27eb5c2aeb1e312b909f23"
+    },
+    {
+      "path": "public/office/frames/mobile/055.avif",
+      "sha256": "e2c1d21c026388a8599a5faef4ebbd1078633f34066130b74f548f8066424491",
+      "bytes": 79510,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "fa356af7195db350266f7981f93de97ccf5351ef7e95d37be171ec0aaca43194"
+    },
+    {
+      "path": "public/office/frames/mobile/056.avif",
+      "sha256": "3df05bb56cc639ceea5d67ac9b61374801e3ac94329916a35317cf68d8cc6751",
+      "bytes": 81708,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "b4e9004749ba1af4c7d13d054774787fbd7477ad6efaa47ac1ae923e6bfb1b76"
+    },
+    {
+      "path": "public/office/frames/mobile/057.avif",
+      "sha256": "ed3b05c6c8482faa0271857223a57a6c73a6eefe035c7975e9b2903c7080216b",
+      "bytes": 87819,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "5b1052c62705c8fd8dfa89e48c72ba58f7680c6cd2d5a595d554d3363d45d8be"
+    },
+    {
+      "path": "public/office/frames/mobile/058.avif",
+      "sha256": "1408d9532897eab632fde50b0b9ece497293d796fba24c93781f1039cf338936",
+      "bytes": 86030,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "04af4c4f0dab1824ecd24eab90afe8a5c03d0e8a605d4053ff28e6d49a975835"
+    },
+    {
+      "path": "public/office/frames/mobile/059.avif",
+      "sha256": "035e5a195cade3b448f3318d8a1ef14d625f28fff729ded1dd0d8d35fe7081e9",
+      "bytes": 83168,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "f4c75d4397646d8f675104e771ef53d042f1af533e906e438fa47f392a9297ee"
+    },
+    {
+      "path": "public/office/frames/mobile/060.avif",
+      "sha256": "2ebfd5643d2f227d9c51a70972c91cd49d9fa3fa7997b407c13a4f659fcf3c59",
+      "bytes": 81833,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ad88925de7a23e7dfd54216f27ae1ea45171fed3d125cdadf7b62458209913d1"
+    },
+    {
+      "path": "public/office/frames/mobile/061.avif",
+      "sha256": "bb847e6df90f2be81010d9b22c371b550c00d554a3b5ca5b74ed1ae1c60854ad",
+      "bytes": 80255,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "0b7dcbe7c93faacd4cb7520d67c1e41ed7ebfeb589eddd57598cc5729d914cde"
+    },
+    {
+      "path": "public/office/frames/mobile/062.avif",
+      "sha256": "fc11a9ee6d05843b92327eaf85f1cf98e099baefe3f0f094ed1c0983bb8bd9aa",
+      "bytes": 78553,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "6c281cee85a1f08dccd501ad01165d04a88fb92c304eebd9ccbe07d97ddbe026"
+    },
+    {
+      "path": "public/office/frames/mobile/063.avif",
+      "sha256": "3796a300b2ed0a4c64768c5ba920f9764e6fcc14cb852864270c6af49721f4b9",
+      "bytes": 79720,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "7b974eb2481b5b86487d443c970c5d23913b5636fdfc47b5daa74f23759084d2"
+    },
+    {
+      "path": "public/office/frames/mobile/064.avif",
+      "sha256": "83ca6a873f5a8da0a4b503f5f7a855ca1979595b57a25e76a491a2f4b8a83a5a",
+      "bytes": 78656,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "9c44f354ee1f9df3216cadd9d9c1437f09885a2893ec9d30543f0007545b447f"
+    },
+    {
+      "path": "public/office/frames/mobile/065.avif",
+      "sha256": "947b6b2b471572ecc3b8f17bc7f29a51fcdde0dfd62904e78f4e53742546e6b2",
+      "bytes": 81619,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "39ebda6bd4b670654c183a09df5c9464088b0cd3d88d9e6932de764e41340a66"
+    },
+    {
+      "path": "public/office/frames/mobile/066.avif",
+      "sha256": "e6bc82c88e2960b7d302d2a2dfbe69e5080f9891759cfafcf427a856ce0e0971",
+      "bytes": 79772,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "57a30f6a469a121e4b8f37936eb351dc6d565ad5f18ca878efbf595456c47a57"
+    },
+    {
+      "path": "public/office/frames/mobile/067.avif",
+      "sha256": "981939b16d9e4a79c1ebd82dc461b6502059e05dd5f273b8eab3c7e81fbbe9d5",
+      "bytes": 79610,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "a829936740516846a1ad29689b11398fb690187be531ddf7b342b43ed4baf627"
+    },
+    {
+      "path": "public/office/frames/mobile/068.avif",
+      "sha256": "d59c22959fb789314bae310bafa1480ea8840bad32ae381f6b68bd659f718fbe",
+      "bytes": 80514,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "148abfae69f26f7dd80a6455f7570d071ef4f4a18ce67abf7ca506686fe5035a"
+    },
+    {
+      "path": "public/office/frames/mobile/069.avif",
+      "sha256": "70915a7f923d8c3b83b6e67c6de279c2b73cbad8a73d400be4ed595dd30fe04a",
+      "bytes": 80671,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d6887c46f80453990ec309cd6ab0af6a99210e84885ab30f8986c7d8d2e21056"
+    },
+    {
+      "path": "public/office/frames/mobile/070.avif",
+      "sha256": "62909616f0183b28b89596563cb81d4bc832845577fd9733fd6abad4d4b17cda",
+      "bytes": 78141,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "13ccb33df1fbe974810f0e1d6c496c6f9d75a4fc87483a5e199ba7981176e084"
+    },
+    {
+      "path": "public/office/frames/mobile/071.avif",
+      "sha256": "42c0941d7692e3cbbe45388be3b42a16b32757a8e8c09b0d639edaaaceab7109",
+      "bytes": 76934,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "1c439fcada3d7a0aaaf6d31772c6e2e39e599d2be1bb9c1d4e214ba7d10dbead"
+    },
+    {
+      "path": "public/office/frames/mobile/072.avif",
+      "sha256": "1fa623ccdb2c42e267a6a25db5af410a49061758bd3d59122fcd45f4ea881db7",
+      "bytes": 77640,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "a4cb490bccad251806a82058d7f2d3afa948ef10f40f33a735d918bd977f0311"
+    },
+    {
+      "path": "public/office/frames/mobile/073.avif",
+      "sha256": "a219213635b778bdc644b434e99b37e5f4fcfeec74cebe056eeae7b44c20324f",
+      "bytes": 77456,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "483a6c126f806bccda174528c91b130a312cf7bd9e84a80d280570a49f7f752b"
+    },
+    {
+      "path": "public/office/frames/mobile/074.avif",
+      "sha256": "b6b0e7b1efea86a4a548ea405cbd8738c391698ad0621b2f7a800dc2b2e6058f",
+      "bytes": 76255,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "0c65181fd388cd0645b960596c3d5dd92645d85c5e6124e73a41cc48fee2e6eb"
+    },
+    {
+      "path": "public/office/frames/mobile/075.avif",
+      "sha256": "f81bd64e06f06dc107549101a11f31713978626d965570396944cf80f6021667",
+      "bytes": 75761,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "9a488d435ff786fa8f5f79407af9072a339c043e7f242e11b804cd7f7560a3bb"
+    },
+    {
+      "path": "public/office/frames/mobile/076.avif",
+      "sha256": "7b7a09eb64d9c645a49ce36668bc0ce8101d05b7202c121408a9e461229308bf",
+      "bytes": 79255,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "950be0d7a3913cbf12a4ea6b9047201c1c4d48a7172128081542173d02c6985e"
+    },
+    {
+      "path": "public/office/frames/mobile/077.avif",
+      "sha256": "c1b17947a9f8a8f1cc0c76f02f95198f83e2a39104b030d458bbab1e9e1a6934",
+      "bytes": 78754,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "42b28e9035aa77edf11a1cafae1a16e13922c881c17deb0a1ed270ea2a492c0b"
+    },
+    {
+      "path": "public/office/frames/mobile/078.avif",
+      "sha256": "c6e3162d09c721393bddb858e130c2408dfecce85ffb64d76f65dc533f368bda",
+      "bytes": 79639,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4f1fcde3acad4b763a8815360fcd5040b91fd4253c98710a32a077dc07d163d3"
+    },
+    {
+      "path": "public/office/frames/mobile/079.avif",
+      "sha256": "7815000474091eea59e156675d97ab59adf0fc7806ec1c8b95a0a2daf808e30a",
+      "bytes": 82020,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "47259c64121bbff358c0d9f33c74d18ddfdf56fb782353fdb70a9ede5f3319b6"
+    },
+    {
+      "path": "public/office/frames/mobile/080.avif",
+      "sha256": "fa9ac234d842765e9a4fc945ff18ce75dcc150ec7ed9efc485987c6de83d8d3f",
+      "bytes": 83504,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c36c2590fe5cee21f92c9239724d8ede6ba197f9ae0adbe0c6f40e2eef2a00f0"
+    },
+    {
+      "path": "public/office/frames/mobile/081.avif",
+      "sha256": "bc3d668c6ac5a19f00e9b2ed70abab18be897193db77a1917d4af5b28e433b4b",
+      "bytes": 86613,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c7e2747596b0197ab7ae7617c8f207cf9dedadb9f7b6c5b65d7859db0c49f136"
+    },
+    {
+      "path": "public/office/frames/mobile/082.avif",
+      "sha256": "c945eeb6e4d65f541f2d574ef43b43ebae200d5223a8adb73b26f0bc29592335",
+      "bytes": 86746,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "aa7216453fd51b2cbfac0a3c7390ac92602adcdb30e7a02e95bb3f841ce0c373"
+    },
+    {
+      "path": "public/office/frames/mobile/083.avif",
+      "sha256": "c79aea4b49b6674b56b250e06d410dc2c2ea849e2ac8dbd6658dfe276d39756b",
+      "bytes": 90199,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c8a36b32d3956558397a07f3b5f503d38e6f3b41a6ef86c0d2a67e7221fd541f"
+    },
+    {
+      "path": "public/office/frames/mobile/084.avif",
+      "sha256": "860df9e04a7d589add26780ba2b26bc24bc1b73550f940357e515633d4017a8b",
+      "bytes": 93662,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d896a59796665576aeaa822fdc7bb605f32a2f5af3937ac360f947f1aaf45faf"
+    },
+    {
+      "path": "public/office/frames/mobile/085.avif",
+      "sha256": "5897708423ce257461dc66ef3920abfa064b85d7a8ccff2e747bb2781666bb6c",
+      "bytes": 96384,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d01147b9b3ec388bbc5a9879062979333b3157934da1983add9803389b7277d0"
+    },
+    {
+      "path": "public/office/frames/mobile/086.avif",
+      "sha256": "455f358fec078114a00fdfbb2c733bb064287607c29425b9bec1b2e2057d0b36",
+      "bytes": 101712,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "a47db60e57f64d4db6edf9bf227cd159d7f710eabcdf5da251f78d40e0b1ecf9"
+    },
+    {
+      "path": "public/office/frames/mobile/087.avif",
+      "sha256": "9caabf382181de8fe6230445ca99cdc487952cc1de3385913ad3687e19b69cea",
+      "bytes": 106610,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "7578ee0f06d449b73434783f5cd676da0e5109f1f998e3fcc23b04989990a180"
+    },
+    {
+      "path": "public/office/frames/mobile/088.avif",
+      "sha256": "8d7c40ad40697ebd3ee0a0e929ea87152b0d9490d78ef08ad26b18b6b097cf39",
+      "bytes": 109909,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "26f558913600967a7480b8d13d309e11679e1904aa054da683436bf2b9653ec7"
+    },
+    {
+      "path": "public/office/frames/mobile/089.avif",
+      "sha256": "081d54ce8d47ad158520eddf27ed971e7e868f87f99d79a6c34fa3d255787910",
+      "bytes": 110338,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "69d24a9ac368ad8058447262cd376c7ead7b8d8799df7e4d9599517b837a44bb"
+    },
+    {
+      "path": "public/office/frames/mobile/090.avif",
+      "sha256": "4ea5ca9a8cc0a9ab948e211423f283cc400484fb9cb2bba8a08e7c00d036c6cf",
+      "bytes": 112286,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "93f7bf9ea2eea1358d9f2d69b5ec6c78928fae3a641f1d22d9ac1689d6924dd5"
+    },
+    {
+      "path": "public/office/frames/mobile/091.avif",
+      "sha256": "ba48629a75e3856d20407c571d4496323a9f6e7ed265d3133952ba97b55cc350",
+      "bytes": 105669,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "c48ad318b9c3fdc6bb2c1980527f72235139af2991fe7544fa38b3c199accf9e"
+    },
+    {
+      "path": "public/office/frames/mobile/092.avif",
+      "sha256": "3f6b6716e205191639175398902f585051a5bea6ba9fbcb7db818eaef61f2d69",
+      "bytes": 106853,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "3b8f8d7cea4a80901474672190e8ddbfa0cfb5ad5c83bfad5001ed86b229419c"
+    },
+    {
+      "path": "public/office/frames/mobile/093.avif",
+      "sha256": "30186b391ddf17bd57eead28015dc7f1a5cf15b3408d72b0766c038dd844240c",
+      "bytes": 108400,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "22fd279e8381e7a6a2eda510756b20877c7d538b966448f9696c538d110883f0"
+    },
+    {
+      "path": "public/office/frames/mobile/094.avif",
+      "sha256": "d676fe9cca1647bbe5f7bf8fb3dd3c61bee66b97f17fd819feaff5dd652b3358",
+      "bytes": 109465,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "8bad4e1a56e6236aca7fe0881ab38e77969180a958b2aa935e761b55f8090568"
+    },
+    {
+      "path": "public/office/frames/mobile/095.avif",
+      "sha256": "f577af609db90ef3a1f0b090f3fefa7af17b985b2fdef2f5f4b6f3d30e4682f3",
+      "bytes": 112314,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ccfc4a521ecc96a86e616fbb96c7272938178c4089e119ab4930e0d64664ee6f"
+    },
+    {
+      "path": "public/office/frames/mobile/096.avif",
+      "sha256": "f7469f2b8721d453b6a802097c2f1c5fc26e22cb1f6586ec0675aacaa82b4a09",
+      "bytes": 115553,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "5c3de33d59bb3ed8d6ec901e1924faa6c6bec32ddd8cae97c1a7f70690e127bb"
+    },
+    {
+      "path": "public/office/frames/mobile/097.avif",
+      "sha256": "8cbdd85b9fabf1ed8767fc929ebef19c996f823c726677c547a306a0977beaf1",
+      "bytes": 116741,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "532e446d203efd8a70d80b7fcd49f8cc996d54bf7a577562529ae65d74f97f95"
+    },
+    {
+      "path": "public/office/frames/mobile/098.avif",
+      "sha256": "5b3960d5766c152c356f3c4cddf092f9a661417ec9915cb6cb8f62c6ac93638c",
+      "bytes": 117116,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "e9a95c8e793d32e86528fcbea1c2383f64bb7fc01e2baf903eee4747f0d587ce"
+    },
+    {
+      "path": "public/office/frames/mobile/099.avif",
+      "sha256": "3f8d93e69e483f3e3ffb0e9666de5ca8704707854fc80d98ec74cf1358f4c3fe",
+      "bytes": 120545,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "6f84995099f15fcfa754bf6d605b520548b67c01137f160347e25888704b2813"
+    },
+    {
+      "path": "public/office/frames/mobile/100.avif",
+      "sha256": "ebf1a119d6d9b4aaddebbda07900a189c792c2b2584404883577c63d805f1748",
+      "bytes": 122021,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "7e02cb3786cb73ee5d41faa22690d46a5d7764104a5f536ff8834e32744f6fef"
+    },
+    {
+      "path": "public/office/frames/mobile/101.avif",
+      "sha256": "95bb34c98cb0cf9735b6da1ba0b3d83fb70ca588f1f70483dc1146bfe83eef4b",
+      "bytes": 124786,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "aa29dcebb396f1196b550dd4f4340b93d2a59f0592ac831673a2cfb465903221"
+    },
+    {
+      "path": "public/office/frames/mobile/102.avif",
+      "sha256": "7c5d4d6c4a967639bc63769e077250b335a29f314bbf21b2f6894f0869e0495b",
+      "bytes": 127094,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "6eb46dc68679a1edcb7c2886af5435653cd8f44c9581a5c0ef1989ecbf347318"
+    },
+    {
+      "path": "public/office/frames/mobile/103.avif",
+      "sha256": "655bcc9aa923c16f2735aee93b3cee77f6598b76824039d7bf7e27a5e0bc8004",
+      "bytes": 131454,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "213455b14dc6050cd412fd961346922ef109df508e003b670e043fcb6006406e"
+    },
+    {
+      "path": "public/office/frames/mobile/104.avif",
+      "sha256": "bbcb9326aae5fdcc74acfcf4aed1a80353293960ac2c6654ee066d3515e8af96",
+      "bytes": 134282,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "07f28a783a1aff949e16d13b3525545fcef6842ffdd154adf329c9a81af09a56"
+    },
+    {
+      "path": "public/office/frames/mobile/105.avif",
+      "sha256": "72dd008b3880a0137a38fdfd2a31c3959aea0bdf679c9c7e4ea96099bf12a6a5",
+      "bytes": 137422,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "1980025f7d03f0703e2fd9a24e7761eadd86a70632c246fc22d3a1164b9810da"
+    },
+    {
+      "path": "public/office/frames/mobile/106.avif",
+      "sha256": "20eb28dbdd47c08ec605c3cffe6c0151a0c8ffa5032106792ac01301cbb895b4",
+      "bytes": 143700,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "7730e65af8ddfa7571a166a37aab58a7783063e154c1ccce2a4e02b0bf644a84"
+    },
+    {
+      "path": "public/office/frames/mobile/107.avif",
+      "sha256": "be2818bce95469ba70acb18fe2283d00dc7c640a0db0888fa927f6cc49333d1f",
+      "bytes": 149809,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "df98a2b6fb48fe870d8f8d1dfe79966a273d3d2bdba37ba186214bec6fffc0ff"
+    },
+    {
+      "path": "public/office/frames/mobile/108.avif",
+      "sha256": "701472d3c4544290a8da8907297114aae891861819b046f4fa09a28a25b8c353",
+      "bytes": 153988,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "87dd3c27378730b5e5ac2017f6ea0d98360e510923f763dac73205c6a0889681"
+    },
+    {
+      "path": "public/office/frames/mobile/109.avif",
+      "sha256": "c30d5785c58a27b8607d6e5fcc1cf75f06cce4c879e15dc7e85c6dc4546131fe",
+      "bytes": 156510,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "33fe261b5ee3c9e25815c233671641bdc19c62c4cba76b0fd169f2e7c24e1fd4"
+    },
+    {
+      "path": "public/office/frames/mobile/110.avif",
+      "sha256": "fa1d74a949b39f59d6d0d08cb8334f1b0e8c6538b3bf48d2e10816038c39f015",
+      "bytes": 160108,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "39c07cea5344b6a40bfe9cd2b3fd8c2ce912363de70a4309236e2d19936d81e3"
+    },
+    {
+      "path": "public/office/frames/mobile/111.avif",
+      "sha256": "a9b0f8306d55da182f7eab814102557924baa3e45876a4d35cd43b64c80da8a8",
+      "bytes": 163205,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "810b3e417d31b63c9eed1e6ad00b6f72862629133fc1e511f520f918a1955389"
+    },
+    {
+      "path": "public/office/frames/mobile/112.avif",
+      "sha256": "a69718f277b186390c37d14e34d744d5e843d3867ac2bf8babc0117729a8f768",
+      "bytes": 167125,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "bbb538e6300d6220f87394cdcb66c1381bd6dd569a57938e950796c40885eb2a"
+    },
+    {
+      "path": "public/office/frames/mobile/113.avif",
+      "sha256": "673c6ca0d9c2bd64d5d676554f86d70d3c243d6d5a919a1e19577574018ad0e2",
+      "bytes": 169062,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "724053558e4e581e0520aec974252adcc02adb4495580d88da9e31ad7cec6693"
+    },
+    {
+      "path": "public/office/frames/mobile/114.avif",
+      "sha256": "2eddbd48a6753fa8dfa2204285ad8e42f9361502a7f084f4bd884f8c65e21504",
+      "bytes": 170311,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "96eb93605fab20292f30464326f9ef8f00be5032529c07a88e2386aadd2b17ed"
+    },
+    {
+      "path": "public/office/frames/mobile/115.avif",
+      "sha256": "e9fb6f6ae1e5ee4c8a06e4d148c45c8493ce275c30a4a61d5b9adb2d974591d0",
+      "bytes": 172529,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "4d04fc0d2f0d60bc083d71f656edfeb6fdc22e9f05c0a2c667e3da1faebfa458"
+    },
+    {
+      "path": "public/office/frames/mobile/116.avif",
+      "sha256": "96d82bf43cb320d4c09340663aecf5918579c9cbcd5ca995226aa0ee852ebbfd",
+      "bytes": 174264,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "49d451f5ecc692a022d20efa40aa5029373a5240049b3b945649e956d13d762f"
+    },
+    {
+      "path": "public/office/frames/mobile/117.avif",
+      "sha256": "6ecd6eaf13524afefdaf548fb3c06c611aaf79ac71c1d5fd9d4700a78c94314a",
+      "bytes": 175582,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "30bd601742590209319d618d400ccf364a94ce4c50e2808a06e885440d433589"
+    },
+    {
+      "path": "public/office/frames/mobile/118.avif",
+      "sha256": "9c909b4df5ebf5ae3f44818c67b428d1546d814329708ceaf95a0864828dcf23",
+      "bytes": 176445,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "ecc9e0bbf79d8f935122a5e3ea21781a5a8c3228c1d073c398e5d660fe2e9fb8"
+    },
+    {
+      "path": "public/office/frames/mobile/119.avif",
+      "sha256": "f09985e4fb2f97e00966574c2273b3463903e777cc732536a860b6f518f68d9b",
+      "bytes": 176799,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "dba27ebd16159ae889ab8b53700a021f5762b3c88ab79e6c4510e09ae505c6b4"
+    },
+    {
+      "path": "public/office/frames/mobile/120.avif",
+      "sha256": "b0507eb1d18b4090dd48aa4a0d4e544029b59e59a42b2225c9974b2dbec0feca",
+      "bytes": 178545,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d3e9b719c1118163db71b3c1322ffcca8896af7460242fb8a20ee2fd8921f6bf"
+    },
+    {
+      "path": "public/office/frames/mobile/121.avif",
+      "sha256": "28a6b76fe66523985196e0576fce668cda173c483627ca7626b3e647936b4263",
+      "bytes": 180605,
+      "width": 860,
+      "height": 860,
+      "source_png_sha256": "d1b929c8b8c43b2ee3ff28780688328578497b5bb3c55542cca6d97cf0eda236"
+    },
+    {
+      "path": "public/office/frames/desktop/poster.webp",
+      "sha256": "591d642aa01a78587a98b4dccd214b73ed8ac37cad3f1460dc18ba4c033248d0",
+      "bytes": 347546,
+      "width": 1920,
+      "height": 1084
+    },
+    {
+      "path": "public/office/frames/desktop/poster.jpg",
+      "sha256": "cfed06f5cf0495b12507f8a14f94db8fd99b5c82740838342eea18423348ffb0",
+      "bytes": 780128,
+      "width": 1920,
+      "height": 1084
+    },
+    {
+      "path": "public/office/frames/mobile/poster.webp",
+      "sha256": "fbbddb4fd670a64c195771104c083841c9e4e1edee40ebe505cc79a7a71b3d49",
+      "bytes": 139144,
+      "width": 860,
+      "height": 860
+    },
+    {
+      "path": "public/office/frames/mobile/poster.jpg",
+      "sha256": "92a2f6674a5bf29065fd974b46608ca54c43e806d5e6093102d2c745ea2064ca",
+      "bytes": 328714,
+      "width": 860,
+      "height": 860
+    }
+  ]
+}
