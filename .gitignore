@@ -13,6 +13,5 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 next-env.d.ts
-/public/media
 
 !.env.local.example
