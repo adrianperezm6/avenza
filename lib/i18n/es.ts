@@ -1,3 +1,5 @@
+import { SALES_PHONE, SALES_WHATSAPP, whatsappLink } from "../sales";
+
 type ProductCopy = {
   title: string;
   short?: string;
@@ -14,9 +16,9 @@ export const es = {
   lang: "es" as string,
   meta: {
     home: {
-      title: "Avenza | Diseño de páginas web y agentes de IA para WhatsApp",
+      title: "Avenza | Asistentes de WhatsApp para tu negocio",
       description:
-        "Diseñamos la página web de tu negocio con un agente de IA integrado que atiende, califica y agenda a tus clientes por WhatsApp y correo. Para clínicas, inmobiliarias, tiendas y autos.",
+        "Responde preguntas por WhatsApp fuera de horario y deja las solicitudes listas para tu equipo. Configuración desde US$149. Mira la demo para clínicas.",
     },
     soluciones: {
       title: "Soluciones - Avenza",
@@ -74,15 +76,15 @@ export const es = {
     legal: "Avenza es una marca de Digital Drive Solutions LLC.",
   },
   hero: {
-    badge: "Tu agente de Meta, listo en 48 horas · desde $149",
-    title: "Tu página web y tus agentes de IA para WhatsApp y correo, en un solo lugar",
-    sub: "Diseñamos la página web de tu compañía con el chat incluido, y sumamos un agente de IA que responde por WhatsApp y correo, de día y de noche. Desde $149, con garantía de 30 días.",
+    badge: "Asistentes para WhatsApp Business",
+    title: "Tu WhatsApp responde incluso cuando tu negocio cierra",
+    sub: "Configuramos un asistente que responde preguntas frecuentes y pasa las solicitudes a tu equipo. Desde US$149 por la configuración, con garantía de 30 días.",
     cta: "Agenda tu llamada de 30 minutos",
     channelsLabel: "Canales",
     oneHistory: "Un solo historial por cliente",
     seeHow: "Ver cómo funciona",
     waCta: "Escríbenos por WhatsApp",
-    waHref: "https://wa.me/19545362491?text=" + encodeURIComponent("Hola, vi avenza.io y quiero saber más sobre el agente de Meta"),
+    waHref: whatsappLink("Hola, vi avenza.io y quiero saber más sobre el agente de Meta"),
     callCta: "Agendar llamada de 30 min",
     videoLabel:
       "Demostración animada: un agente de Avenza atiende a un cliente por WhatsApp a las 11 pm, agenda una visita, envía la confirmación por correo y pasa la conversación a una persona",
@@ -152,8 +154,8 @@ export const es = {
     photoAlt: "Adrian Perez, fundador de Avenza",
     story: "Soy Adrian Perez, fundador de Avenza. En más de 6 años trabajando en IA y SaaS vi lo mismo una y otra vez: buenas compañías perdiendo clientes solo porque un mensaje se quedó sin respuesta. Por eso trabajo directamente con cada compañía para configurar su agente de IA de Meta, y si escribes al +1 954 536 2491 por WhatsApp, te respondo yo.",
     whatsapp: "Escríbenos por WhatsApp. Te responde Adrian Perez, fundador de Avenza.",
-    whatsappHref: "https://wa.me/19545362491",
-    phone: "+1 954 536 2491",
+    whatsappHref: SALES_WHATSAPP,
+    phone: SALES_PHONE,
     emailLead: "También puedes escribirnos a",
   },
   resultsBand: {
@@ -363,8 +365,8 @@ export const es = {
     guarantee:
       "Si en 30 días el agente no está respondiendo bien, te devolvemos el valor de la configuración del agente. En Web + Agente, la garantía cubre la configuración del agente, no la página web.",
     cta: "Escríbenos por WhatsApp",
-    phone: "+1 954 536 2491",
-    href: "https://wa.me/19545362491?text=Hola%2C%20quiero%20mi%20agente%20de%20Meta%20listo%20en%2048%20horas",
+    phone: SALES_PHONE,
+    href: whatsappLink("Hola, quiero mi agente de Meta listo en 48 horas"),
   },
 };
 export type Dict = typeof es;

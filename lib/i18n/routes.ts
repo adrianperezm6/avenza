@@ -56,6 +56,8 @@ export function isPostPath(path: string): boolean {
 export function enSwitchTarget(path: string): { path: string; translated: boolean } | null {
   const en = toEn(path);
   if (en) return { path: en, translated: true };
+  // The Spanish clinic offer has no English counterpart. Link to the English home page.
+  if (clean(path) === "/clinicas") return { path: "/en", translated: false };
   if (isPostPath(path)) return { path: toEn("/blog") as string, translated: false };
   return null;
 }

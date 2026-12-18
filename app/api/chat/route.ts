@@ -1,5 +1,10 @@
+import { CALENDLY as CAL, CONTACT_EMAIL, DEFAULT_CALENDLY, DEFAULT_EMAIL, SALES_PHONE, SALES_WHATSAPP, whatsappLink } from '@/lib/sales';
 import { generateText } from 'ai';
 import { createAnthropic } from '@ai-sdk/anthropic';
+
+import { fallbackReply } from './fallback';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
 function aiModel() {
   if (process.env.ANTHROPIC_API_KEY) {
@@ -8,28 +13,19 @@ function aiModel() {
   }
   return process.env.CHAT_MODEL || 'anthropic/claude-haiku-4.5'; // AI Gateway
 }
-import { fallbackReply } from './fallback';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
-
 export const runtime = 'nodejs';
-const CAL = 'https://calendly.com/avenzawork';
 export const maxDuration = 30;
-
-function pickModel() {
-  if (process.env.CHAT_MODEL) return process.env.CHAT_MODEL;
-  return 'anthropic/claude-haiku-4.5'; // AI Gateway (usa AI_GATEWAY_API_KEY u OIDC de Vercel)
-}
 
 export async function POST(request: Request) {
   try {
     const { messages = [], variant } = await request.json();
     const us = variant === 'us';
-    // WhatsApp link the chat may offer: /en/us uses Adrian's 954 line; the site-wide widget stays on 786.
-    const waEs = us ? 'https://wa.me/19545362491' : 'https://wa.me/17862758118?text=Hola%2C%20vengo%20de%20avenza.io';
-    const waEn = us ? 'https://wa.me/19545362491' : 'https://wa.me/17862758118?text=Hi%2C%20I%27m%20coming%20from%20avenza.io';
+    const waEs = us ? SALES_WHATSAPP : whatsappLink("Hola, vengo de avenza.io");
+    const waEn = us ? SALES_WHATSAPP : whatsappLink("Hi, I'm coming from avenza.io");
     const msgs = (messages as { role: 'user' | 'assistant'; content: string }[]).slice(-20);
-    const knowledge = await readFile(path.join(process.cwd(), 'knowledge-base.md'), 'utf8');
+    const knowledge = (await readFile(path.join(process.cwd(), 'knowledge-base.md'), 'utf8'))
+      .replaceAll(DEFAULT_EMAIL, () => CONTACT_EMAIL)
+      .replaceAll(DEFAULT_CALENDLY, () => CAL);
     const m = knowledge.match(/## 15\. System prompt[\s\S]*?```\n([\s\S]*?)```/);
     const basePrompt = m ? m[1] : 'You are the website chat assistant for Avenza.';
     // Current offer. Wins over anything below that conflicts.
@@ -41,9 +37,11 @@ export async function POST(request: Request) {
 - Never name competitors. Never mention companies Adrian worked for, or invent a work history. Adrian Perez is the founder (never co-founder).
 - LINKS: write every link as a markdown link with a short label, e.g. [Agendar llamada](${CAL}). Never paste a bare URL.
 - WHATSAPP LINK for this chat: ES [Seguir por WhatsApp](${waEs}) · EN [Continue on WhatsApp](${waEn}). Use the link; do not write out the phone number unless the visitor asks for it.
-- PRICING ANSWERS: 2–3 short lines only (this overrides the longer pricing text below). Line 1: agent setup US$149 for the first 10 clients, then US$199. Line 2: optional monthly adjustments US$39/month; Website + Agent US$399 + US$49/month; 30-day setup refund. Last line: a choice between booking a call and continuing on WhatsApp, as two links.
+- PRICING ANSWERS (except clinics): 2–3 short lines only (this overrides the longer pricing text below). Line 1: agent setup US$149 for the first 10 clients, then US$199. Line 2: optional monthly adjustments US$39/month; Website + Agent US$399 + US$49/month; 30-day setup refund. Last line: a choice between booking a call and continuing on WhatsApp, as two links.
   ES example: "La configuración del agente es US$149 para los primeros 10 clientes, luego US$199.\nAjustes mensuales opcionales: US$39/mes. Web + Agente: US$399 + US$49/mes. Reembolso de la configuración a 30 días.\n¿Prefiere [Agendar llamada](${CAL}) o [Seguir por WhatsApp](${waEs})?"
-  EN example: "Agent setup is US$149 for the first 10 clients, then US$199.\nOptional monthly adjustments: US$39/month. Website + Agent: US$399 + US$49/month. 30-day setup refund.\nWould you like to [Book a call](${CAL}) or [Continue on WhatsApp](${waEn})?"${us ? "\n- On this page, if the visitor asks for WhatsApp, a phone number, or how to write to Adrian, give +1 954 536 2491. Adrian answers it personally. Never give any other WhatsApp or phone number. Do not say an agent replies instantly." : ''}
+  EN example: "Agent setup is US$149 for the first 10 clients, then US$199.\nOptional monthly adjustments: US$39/month. Website + Agent: US$399 + US$49/month. 30-day setup refund.\nWould you like to [Book a call](${CAL}) or [Continue on WhatsApp](${waEn})?"
+- For sales, Adrian answers ${SALES_PHONE} personally. Never give any other WhatsApp number. Email: ${CONTACT_EMAIL}.
+- For clinics mention only the one-time US$149 setup for the first 10 clients, optional US$39 monthly adjustments and separate Meta usage charges. Check Business AI eligibility before billing. Reception confirms appointments. Offer a 10-minute demo at [Avenza](https://avenza.io/clinicas). Never ask for patient information.
 
 ${basePrompt}`;
     if (!process.env.USE_LLM_FALLBACK_ONLY) {
@@ -62,6 +60,6 @@ ${knowledge}`,
     return new Response(fallbackReply(msgs, { wa: { es: waEs, en: waEn } }), { headers: { 'content-type': 'text/plain; charset=utf-8', 'x-avenza-mode': 'fallback' } });
   } catch (error) {
     console.error('Chat API error:', error);
-    return new Response('No pude responder en este momento. Agenda una llamada: https://calendly.com/avenzawork', { status: 500 });
+    return new Response(`No pude responder en este momento. [Agendar llamada](${CAL})`, { status: 500 });
   }
 }

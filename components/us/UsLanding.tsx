@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SALES_WHATSAPP as WA, SALES_PHONE as PHONE, CONTACT_EMAIL as EMAIL } from "@/lib/sales";
 import Link from "next/link";
 import { CalendlyLink, pillDark } from "@/components/Buttons";
 
@@ -6,9 +7,6 @@ import { CalendlyLink, pillDark } from "@/components/Buttons";
  * /en/us landing page. Copy is verbatim from us-landing-draft.md (approved by Adrian Dec 6, 2026).
  * Do not reuse copy from /en or /en/miami. WhatsApp is the 954 line only; no SMS.
  */
-const WA = "https://wa.me/19545362491";
-const EMAIL = "sales@easyconnectai.net";
-const PHONE = "+1 954 536 2491";
 
 const pillOutline =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#1F1E1C] bg-white px-6 py-3.5 text-[15px] font-medium text-[#1F1E1C] transition hover:bg-[#F5F6F7] active:scale-[.98]";

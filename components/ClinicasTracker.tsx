@@ -1,75 +1,102 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { CalendlyLink, calIcon, pillWhite } from "./Buttons";
 import * as amplitude from "@amplitude/analytics-browser";
 import { attributionEventProps, withUtms } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 import { openCalendlyPopup } from "@/lib/calendly";
-import { CALENDLY_URL, WHATSAPP_URL } from "@/lib/clinicas-copy";
+import { CLINIC_DEMO, CLINIC_DEMO_REQUEST, CLINIC_CHECKOUT, CLINIC_INVOICE } from "@/lib/sales";
 
-const PAGE = "/clinicas";
-
-/** Fires the landing page-view event (with UTMs + fbclid) and stores first-touch user properties. */
 export function ClinicasTracker() {
   useEffect(() => {
-    // The shared <Analytics/> in the root layout runs amplitude.init in its own effect; defer one tick
-    // so init has run (the SDK also queues early calls).
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const props = attributionEventProps();
       const identify = new amplitude.Identify();
-      for (const [k, v] of Object.entries(props)) if (k.startsWith("first_touch_")) identify.setOnce(k, v);
+      for (const [key, value] of Object.entries(props)) {
+        if (key.startsWith("first_touch_")) identify.setOnce(key, value);
+      }
       amplitude.identify(identify);
-      amplitude.track("clinicas_page_view", { page: PAGE, ...props });
+      trackEvent("clinicas_page_view");
     }, 0);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, []);
   return null;
 }
 
-const pillWhatsApp =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#3F7A4F] px-6 py-3.5 text-[15px] font-medium text-white shadow-[0_0_24px_rgba(63,122,79,0.4)] transition hover:bg-[#346643] active:scale-[.98]";
-const pillLight =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#E4E6E9] bg-white px-6 py-3.5 text-[15px] font-medium text-[#1F1E1C] transition hover:bg-[#F5F6F7] active:scale-[.98]";
+type DemoProps = {
+  location: "nav" | "footer" | "hero" | "closing";
+  className: string;
+  onClick?: () => void;
+};
 
-export function WhatsAppCta({ label, location }: { label: string; location: string }) {
+export function SiteBookingLink(props: DemoProps) {
+  const pathname = usePathname();
+  if (pathname === "/clinicas") return <ClinicDemoLink {...props} />;
+  return <CalendlyLink className={props.className} onClick={props.onClick} />;
+}
+
+// The global analytics listener records regular WhatsApp and Calendly clicks.
+// Report intent separately. No click is evidence of a completed sale or appointment.
+export function ClinicDemoLink({ location, className, onClick }: DemoProps) {
   return (
     <a
-      href={WHATSAPP_URL}
+      className={className}
+      href={CLINIC_DEMO ?? CLINIC_DEMO_REQUEST}
       target="_blank"
       rel="noopener noreferrer"
-      className={pillWhatsApp}
-      data-cta="whatsapp"
       data-cta-location={location}
-      onClick={() => {
-        amplitude.track("whatsapp_click", { page: PAGE, cta_location: location, label, href: WHATSAPP_URL, ...attributionEventProps() });
+      onClick={(event) => {
+        onClick?.();
+        trackEvent("Clinic Demo Clicked", {
+          cta_location: location,
+          channel: CLINIC_DEMO ? "calendly" : "whatsapp",
+        }, true);
+        if (!CLINIC_DEMO) return;
+        event.currentTarget.href = withUtms(CLINIC_DEMO);
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        openCalendlyPopup(event.currentTarget.href);
       }}
     >
-      {label}
+      {location === "hero" && (
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F5F6F7]">{calIcon}</span>
+      )}
+      <span>{CLINIC_DEMO ? "Agendar demo de 10 min" : "Pedir demo de 10 min"}</span>
     </a>
   );
 }
 
-export function CalendlyCta({ label, location }: { label: string; location: string }) {
-  // SSR/first paint: plain Calendly URL. After mount: same URL with the visit's UTMs appended.
-  const [href, setHref] = useState(CALENDLY_URL);
-  useEffect(() => setHref(withUtms(CALENDLY_URL)), []);
+export function ClinicPurchase() {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={pillLight}
-      data-cta="calendly"
-      data-cta-location={location}
-      onClick={(e) => {
-        const target = withUtms(CALENDLY_URL);
-        amplitude.track("calendly_click", { page: PAGE, cta_location: location, label, href: target, ...attributionEventProps() });
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        // Popup widget keeps the "Demo Booked" event working; falls back to a new tab if the widget can't load.
-        e.preventDefault();
-        openCalendlyPopup(target);
-      }}
-    >
-      {label}
-    </a>
+    <div data-cta-location="clinic-offer">
+      <a
+        href={CLINIC_INVOICE}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${pillWhite} text-center text-balance`}
+        onClick={() => trackEvent("Clinic Invoice Clicked", { channel: "whatsapp" }, true)}
+      >
+        Solicitar factura por WhatsApp
+      </a>
+      {CLINIC_CHECKOUT && (
+        <details className="mt-4">
+          <summary className="cursor-pointer py-2 text-sm underline underline-offset-4">
+            ¿Adrian ya confirmó que tu cuenta es compatible?
+          </summary>
+          <a
+            href={CLINIC_CHECKOUT}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-checkout
+            className="mt-3 inline-flex min-h-11 items-center rounded-full border border-white px-6 text-sm"
+            onClick={() => trackEvent("Clinic Checkout Clicked", { amount: 149, currency: "USD" }, true)}
+          >
+            Pagar configuración · US$149
+          </a>
+        </details>
+      )}
+    </div>
   );
 }

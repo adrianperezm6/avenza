@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CONTACT_EMAIL } from "@/lib/data";
-import { CalendlyLink } from "./Buttons";
+import { SiteBookingLink } from "./ClinicasTracker";
 import { useLang, withLang } from "@/lib/i18n";
 
 export function Footer() {
@@ -43,14 +43,14 @@ export function Footer() {
         <div className="text-[15px]">
           <p className="mb-4 font-medium">{d.footer.forWhomTitle}</p>
           <ul className="space-y-3 text-white/60">
-            {d.footer.forWhom.map((x) => <li key={x}>{x}</li>)}
+            {d.footer.forWhom.map((x) => <li key={x}>{x === "Clínicas" ? <Link className="hover:text-white" href="/clinicas">{x}</Link> : x}</li>)}
           </ul>
         </div>
         <div className="text-[15px]">
           <p className="mb-4 font-medium">{d.footer.talkTitle}</p>
           <ul className="space-y-3 text-white/60">
             <li>
-              <CalendlyLink className="hover:text-white">{d.common.cta}</CalendlyLink>
+              <SiteBookingLink location="footer" className="hover:text-white" />
             </li>
             <li><a className="inline-flex min-h-11 items-center py-3 hover:text-white [overflow-wrap:anywhere]" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
             {showHq && <li>{d.footer.hq}</li>}

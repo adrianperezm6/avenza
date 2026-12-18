@@ -2,15 +2,15 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/i18n';
 import { usePathname } from 'next/navigation';
+import { SALES_PHONE, SALES_WHATSAPP, CALENDLY, whatsappLink } from '@/lib/sales';
 import { trackEvent } from '@/lib/analytics';
 
 const WA = {
-  es: { text: '¿Prefieres WhatsApp? Escríbele a Adrian al +1 954 536 2491. Él responde personalmente.', cta: 'Escribir a Adrian por WhatsApp', href: 'https://wa.me/19545362491?text=Hola%2C%20vi%20avenza.io%20y%20quiero%20saber%20m%C3%A1s%20sobre%20el%20agente%20de%20Meta' },
-  en: { text: 'Prefer WhatsApp? Message Adrian at +1 954 536 2491. He answers it personally.', cta: 'Message Adrian on WhatsApp', href: 'https://wa.me/19545362491?text=Hi%2C%20I%20saw%20avenza.io%20and%20want%20to%20learn%20more%20about%20the%20Meta%20agent' },
+  es: { text: `¿Prefieres WhatsApp? Escríbele a Adrian al ${SALES_PHONE}. Él responde personalmente.`, cta: 'Escribir a Adrian por WhatsApp', href: whatsappLink('Hola, vi avenza.io y quiero saber más sobre el agente de Meta') },
+  en: { text: `Prefer WhatsApp? Message Adrian at ${SALES_PHONE}. He answers it personally.`, cta: 'Message Adrian on WhatsApp', href: whatsappLink('Hi, I saw avenza.io and want to learn more about the Meta agent') },
 };
-/** /en/us: Adrian answers the 954 line personally; no "agent replies right away" claim, never the 786 line. */
 const US = {
-  wa: { text: 'Prefer WhatsApp? Message Adrian at +1 954 536 2491. He answers it personally.', cta: 'Message Adrian on WhatsApp', href: 'https://wa.me/19545362491' },
+  wa: { ...WA.en, href: SALES_WHATSAPP },
   t: { hello: "Hi! I'm Avenza's website assistant. Ask me about the agent, pricing or how to get started. Setup is from $149.", quick: ['What does the agent do?', 'How much does it cost?', 'How long does setup take?', 'Which channels does it use?'], status: 'Website assistant' },
 };
 /** Fallback for ES pages: same 954 line and same prefill as the ES banner. */
@@ -18,8 +18,8 @@ const WA_FLOAT = WA.es.href;
 
 type Message = { role: 'user' | 'assistant'; content: string };
 const T = {
-  es: { hello: '¡Hola! Soy el asistente de Avenza. ¿En qué le puedo ayudar? Tu agente de Meta queda listo en 48 horas, desde $149.', quick: ['¿Qué servicios ofrecen?', '¿Cuánto cuesta?', 'Agentes de WhatsApp', 'Gestión de inventario'], status: 'En línea · responde en segundos', ph: 'Escribe tu mensaje...', open: 'Abrir chat', close: 'Cerrar chat', send: 'Enviar', err: 'No pude conectar. Agenda una llamada: https://calendly.com/avenzawork' },
-  en: { hello: "Hi! I'm Avenza's assistant. Ask me about our AI agents, channels or how to get started. Your Meta agent is ready in 48 hours, from $149.", quick: ['What services do you offer?', 'How much does it cost?', 'WhatsApp agents', 'Inventory management'], status: 'Online · replies in seconds', ph: 'Type your message...', open: 'Open chat', close: 'Close chat', send: 'Send', err: "Couldn't connect. Book a call: https://calendly.com/avenzawork" },
+  es: { hello: '¡Hola! Soy el asistente de Avenza. ¿En qué le puedo ayudar? Tu agente de Meta queda listo en 48 horas, desde $149.', quick: ['¿Qué servicios ofrecen?', '¿Cuánto cuesta?', 'Agentes de WhatsApp', 'Gestión de inventario'], status: 'En línea · responde en segundos', ph: 'Escribe tu mensaje...', open: 'Abrir chat', close: 'Cerrar chat', send: 'Enviar', err: `No pude conectar. [Agendar llamada](${CALENDLY})` },
+  en: { hello: "Hi! I'm Avenza's assistant. Ask me about our AI agents, channels or how to get started. Your Meta agent is ready in 48 hours, from $149.", quick: ['What services do you offer?', 'How much does it cost?', 'WhatsApp agents', 'Inventory management'], status: 'Online · replies in seconds', ph: 'Type your message...', open: 'Open chat', close: 'Close chat', send: 'Send', err: `Couldn't connect. [Book a call](${CALENDLY})` },
 };
 /** Short label for a bare URL, so replies never show raw links. */
 function linkLabel(url: string, en: boolean) {
@@ -44,6 +44,13 @@ function Linkify({ text, en }: { text: string; en: boolean }) {
   })}</>;
 }
 export default function ChatWidget({ variant }: { variant?: 'us' } = {}) {
+  // The dedicated clinic page offers a short demo and a direct founder handoff.
+  const pathname = usePathname();
+  if (pathname === '/clinicas') return null;
+  return <SalesChat variant={variant} />;
+}
+
+function SalesChat({ variant }: { variant?: 'us' }) {
   const { lang } = useLang(); const us = variant === 'us';
   const t = us ? { ...T.en, ...US.t } : (T[lang] ?? T.es);
   const [open, setOpen] = useState(false);
@@ -55,7 +62,14 @@ export default function ChatWidget({ variant }: { variant?: 'us' } = {}) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState(''); const [typing, setTyping] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (new URLSearchParams(window.location.search).get('chat') === 'open') { setOpen(true); trackEvent('Chat Opened', { trigger: 'url_param' }); } }, []);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('chat') !== 'open') return;
+    const id = requestAnimationFrame(() => {
+      setOpen(true);
+      trackEvent('Chat Opened', { trigger: 'url_param' });
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, typing, open]);
   async function send(text: string, source: 'typed' | 'quick_reply' = 'typed') {
     const clean = text.trim(); if (!clean || typing) return;

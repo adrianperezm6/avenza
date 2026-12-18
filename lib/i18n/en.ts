@@ -1,3 +1,4 @@
+import { SALES_PHONE, SALES_WHATSAPP, whatsappLink } from "../sales";
 import type { Dict } from "./es";
 
 export const en: Dict = {
@@ -65,14 +66,14 @@ export const en: Dict = {
   },
   hero: {
     badge: "Your Meta agent, ready in 48 hours · from $149",
-    title: "Your website and your AI agents for WhatsApp and email, in one place",
+    title: "Your website and your agents, in one place",
     sub: "We design your business website with chat built in, plus an AI agent that answers WhatsApp and email, day and night. From $149, with a 30-day guarantee.",
     cta: "Book your 30-minute call",
     channelsLabel: "Channels",
     oneHistory: "One history per customer",
     seeHow: "See how it works",
     waCta: "Message us on WhatsApp",
-    waHref: "https://wa.me/19545362491?text=" + encodeURIComponent("Hi, I saw avenza.io and want to learn more about the Meta agent"),
+    waHref: whatsappLink("Hi, I saw avenza.io and want to learn more about the Meta agent"),
     callCta: "Book a 30-min call",
     videoLabel:
       "Animated demo: an Avenza agent handles a customer on WhatsApp at 11 PM, books a visit, sends the confirmation by WhatsApp and email, and hands the conversation to a person",
@@ -142,8 +143,8 @@ export const en: Dict = {
     photoAlt: "Adrian Perez, founder of Avenza",
     story: "I'm Adrian Perez, founder of Avenza. In more than 6 years working in AI and SaaS, I kept seeing the same thing: good companies losing customers simply because a message went unanswered. So I work directly with each company to set up its Meta AI agent, and if you write to +1 954 536 2491 on WhatsApp, I'll answer myself.",
     whatsapp: "Message us on WhatsApp. Adrian Perez, founder of Avenza, will reply.",
-    whatsappHref: "https://wa.me/19545362491",
-    phone: "+1 954 536 2491",
+    whatsappHref: SALES_WHATSAPP,
+    phone: SALES_PHONE,
     emailLead: "You can also email us at",
   },
   resultsBand: {
@@ -353,7 +354,7 @@ export const en: Dict = {
     guarantee:
       "If the agent isn't answering well within 30 days, we refund the agent setup fee. On Website + Agent, the guarantee covers the agent setup, not the website.",
     cta: "Message us on WhatsApp",
-    phone: "+1 954 536 2491",
-    href: "https://wa.me/19545362491?text=Hi%2C%20I%20want%20my%20Meta%20agent%20ready%20in%2048%20hours",
+    phone: SALES_PHONE,
+    href: whatsappLink("Hi, I want my Meta agent ready in 48 hours"),
   },
 };

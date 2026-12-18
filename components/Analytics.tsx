@@ -88,6 +88,8 @@ export function Analytics() {
       } catch {
         return;
       }
+      // Do not send public checkout tokens or payment URLs to analytics.
+      if (a.hasAttribute("data-checkout")) return;
       const label = (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 120);
       const kind = ctaKind(url);
       if (kind) trackEvent("CTA Clicked", { label, href: a.href, cta_type: kind, cta_location: ctaLocation(a) }, true);

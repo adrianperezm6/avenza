@@ -1,7 +1,6 @@
 import type { Dict } from "./i18n/es";
 
-export const CALENDLY = "https://calendly.com/avenzawork";
-export const CONTACT_EMAIL = "sales@easyconnectai.net";
+export { CALENDLY, CONTACT_EMAIL } from "./sales";
 
 const productMeta = [
   { id: "websites", highlighted: false, img: "/img/foto-equipo-laptop.webp", alt: { es: "Dos personas trabajan juntas frente a una laptop en una oficina pequeña", en: "Two people working together at a laptop in a small office" } },

@@ -28,7 +28,7 @@ This is a modern, responsive single-page website built with Next.js, TypeScript,
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 22.18+ and npm (including the optional clinic reporting command)
 
 ### Installation
 
@@ -53,31 +53,45 @@ npm run dev
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Configuration
+## Clinic sales flow
 
-The landing page can be configured via environment variables in `.env.local`:
+Send Spanish clinic prospects to [avenza.io/clinicas](https://avenza.io/clinicas). A visit to `/?utm_campaign=clinicas` also opens that page and keeps the campaign parameters. The English language and US campaign rules take precedence. The short video is a simulation with a transcript. Keep prospect-specific demos private.
 
-### Calendly URL
+### Public settings
 
-The primary CTA button links to a Calendly scheduling page. Update this URL:
+Edit `.env.local` for local builds or the hosting environment for deployment, then rebuild. All of these values are public. Never enter credentials, single-customer invoices or private payment links.
 
-```env
-NEXT_PUBLIC_CALENDLY_URL=https://calendly.com/your-username/evaluacion
+| Variable | What to enter | Default if blank |
+| --- | --- | --- |
+| `NEXT_PUBLIC_CLINIC_DEMO_URL` | HTTPS Calendly event URL for the Spanish 10-minute demo | Request a time with Adrian on WhatsApp |
+| `NEXT_PUBLIC_CLINIC_CHECKOUT_URL` | Reusable public HTTPS checkout URL for one US$149 setup | Request eligibility review and an invoice on WhatsApp |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Verified sales inbox, such as `sales@avenza.io` once it receives mail | `sales@easyconnectai.net` |
+| `NEXT_PUBLIC_CALENDLY_URL` | General 30-minute Calendly profile or event | `https://calendly.com/avenzawork` |
+
+The clinic page always offers a WhatsApp invoice request. If checkout is configured, customers who have confirmed eligibility can expand the payment section. The site does not verify eligibility or collect card data. Verify the account, amount, currency and payment status in the provider before onboarding. Sales messages go to Adrian's number in `lib/sales.ts`. Privacy and deletion requests retain their existing channels.
+
+### Measurement
+
+Amplitude tracks `clinicas_page_view`, `Clinic Video Started`, `Clinic Video Ended`, `Clinic Demo Clicked`, `Clinic Invoice Clicked` and `Clinic Checkout Clicked`. A booking is recorded as `Demo Booked` when the Calendly popup confirms it. WhatsApp requests open the conversation with a draft. The site cannot tell whether the person sent it.
+
+Record confirmed outcomes from the CRM separately. The operator command uses Node 22.18+ and the same Amplitude project key as the site. The following preview uses an example ID and sends nothing.
+
+```bash
+npm run clinic:sale -- qualified 00000000-0000-4000-8000-000000000000
 ```
 
-This URL is used for:
-- Navigation CTA button
-- Hero primary CTA
-- How It Works section CTA
-- CTA Band main button
+Replace the example with the 32-character Notion opportunity page ID, with or without hyphens. Use one row per opportunity. Choose a stage, check the preview, then append `--send` once per confirmed stage. Keep the CRM as the source of truth.
 
-### Contact Email
+| Stage | Record only after |
+| --- | --- |
+| `qualified` | A decision-maker confirms a need and a viable account |
+| `demo` | The team attends the live demo |
+| `invoiced` | The invoice has been sent |
+| `paid` | The one-time US$149 payment has settled |
 
-Update the contact email displayed in the footer:
+The command hashes the deal ID locally and sends the stage with a stable [Amplitude insert ID](https://amplitude.com/docs/apis/analytics/http-v2). Never enter names, phone numbers, chat messages or patient data. The sales stages form a separate deal funnel. They are not automatically matched to anonymous website sessions. There is no payment webhook or automatic CRM sync.
 
-```env
-NEXT_PUBLIC_CONTACT_EMAIL=hola@yourdomain.com
-```
+Run `node --test scripts/clinic.test.mjs` to verify the settings and dry-run logic locally.
 
 ## Building for Production
 
@@ -174,4 +188,4 @@ Private and proprietary to Avenza.
 
 ## Support
 
-For questions or support, contact: hola@avenza.ec
+For sales inquiries, use the contact address configured for your deployment.

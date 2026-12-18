@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   });
   const miami = { "es-US": `${SITE}/miami/agente-ia-whatsapp`, "en-US": `${SITE}/en/miami/whatsapp-ai-agent`, "x-default": `${SITE}/` };
-  const single = ["/ecuador/agente-ia-whatsapp", "/en/us", "/privacidad", "/eliminacion-datos"].map((path) => ({ url: `${SITE}${path}` }));
+  const single = ["/clinicas", "/ecuador/agente-ia-whatsapp", "/en/us", "/privacidad", "/eliminacion-datos"].map((path) => ({ url: `${SITE}${path}` }));
   return [
     ...paired,
     { url: miami["es-US"], alternates: { languages: miami } },

@@ -4,16 +4,19 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang, withLang } from "@/lib/i18n";
-import { CalendlyLink } from "./Buttons";
+import { SiteBookingLink } from "./ClinicasTracker";
 import { LangToggle } from "./LangToggle";
 
 export function Navigation() {
   const pathname = usePathname();
+  return <MainNavigation key={pathname} pathname={pathname} />;
+}
+
+function MainNavigation({ pathname }: { pathname: string }) {
   const { d, lang } = useLang();
   const NAV = d.nav.links.map((l) => ({ ...l, href: withLang(l.href, lang) }));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -22,9 +25,6 @@ export function Navigation() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-
-  useEffect(() => setMounted(true), []);
-  useEffect(() => setOpen(false), [pathname]);
 
   function closeMenu() {
     setOpen(false);
@@ -95,9 +95,7 @@ export function Navigation() {
         </div>
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <LangToggle />
-          <CalendlyLink className="btn-glow inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium text-white transition active:scale-[.97]">
-            {d.common.cta}
-          </CalendlyLink>
+          <SiteBookingLink location="nav" className="btn-glow inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium text-white transition active:scale-[.97]" />
         </div>
         <button
           ref={toggleRef}
@@ -114,7 +112,7 @@ export function Navigation() {
           </span>
         </button>
       </nav>
-      {mounted && open && createPortal(
+      {open && createPortal(
         <div
           id="site-menu"
           role="dialog"
@@ -131,12 +129,11 @@ export function Navigation() {
                 {l.label}
               </Link>
             ))}
-            <CalendlyLink
+            <SiteBookingLink
+              location="nav"
               onClick={closeMenu}
               className="btn-glow mt-3 flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-6 py-3.5 text-[15px] font-medium text-white"
-            >
-              {d.common.cta}
-            </CalendlyLink>
+            />
           </div>
         </div>,
         document.body,

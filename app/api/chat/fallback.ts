@@ -1,5 +1,5 @@
 // Respuestas de respaldo (sin LLM) basadas en knowledge-base.md. ES/EN.
-const CAL = 'https://calendly.com/avenzawork';
+import { CALENDLY as CAL, CONTACT_EMAIL, whatsappLink } from '@/lib/sales';
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export function isEnglish(t: string) {
   const s = ' ' + norm(t) + ' ';
@@ -7,7 +7,7 @@ export function isEnglish(t: string) {
   const es = (s.match(/ (el|la|que|como|quien|cuanto|tienen|ustedes|precio|es|son|puedo|mi|servicios|hola|de|y) /g) || []).length;
   return en > es;
 }
-const WA_DEFAULT = { es: 'https://wa.me/17862758118?text=Hola%2C%20vengo%20de%20avenza.io', en: 'https://wa.me/17862758118?text=Hi%2C%20I%27m%20coming%20from%20avenza.io' };
+const WA_DEFAULT = { es: whatsappLink("Hola, vengo de avenza.io"), en: whatsappLink("Hi, I'm coming from avenza.io") };
 export function fallbackReply(messages: { role: string; content: string }[], opts: { wa?: { es: string; en: string } } = {}): string {
   const wa = opts.wa ?? WA_DEFAULT;
   const choiceEs = `¿Prefiere [Agendar llamada](${CAL}) o [Seguir por WhatsApp](${wa.es})?`;
@@ -19,6 +19,9 @@ export function fallbackReply(messages: { role: string; content: string }[], opt
   const r = (es: string, eng: string) => (en ? eng : es);
   if (/prueba|trial|gratis|free (month|trial|evaluation)|primer mes/.test(t))
     return r(`No hay primer mes gratis ni prueba gratis.\n${priceEs}\n${choiceEs}`, `There is no free first month or free trial.\n${priceEn}\n${choiceEn}`);
+  if (/clinica|clinic\b|dental|dentist|odontolog|podolog/.test(t))
+    return r('Configuramos el asistente para una sede por US$149 una sola vez. Recepción confirma las citas. Verificamos la compatibilidad con Meta antes de cobrar. El uso de Meta se paga aparte. [Ver demo para clínicas](https://avenza.io/clinicas)',
+      'Setup for one clinic is US$149. Reception confirms appointments. We check eligibility before payment. Meta usage is separate. [Watch the clinic demo in Spanish](https://avenza.io/clinicas)');
   if (/precio|cuanto|cuesta|costo|tarifa|valor|price|cost|how much|pricing|fee/.test(t))
     return r(`${priceEs}\n${choiceEs}`, `${priceEn}\n${choiceEn}`);
   if (/fundador|founder|quien (esta detras|creo|dirige)|dueno|ceo|owner|who (runs|founded|is behind)/.test(t))
@@ -45,6 +48,6 @@ export function fallbackReply(messages: { role: string; content: string }[], opt
     return r('Trabajamos con compañías en Ecuador y Estados Unidos.', 'We work with companies in Ecuador and the US.');
   if (/agend|llamada|cita|reunion|book|call|meeting|demo/.test(t))
     return r(`¡Con gusto! [Agendar llamada](${CAL})`, `Happy to! [Book a call](${CAL})`);
-  return r(`Eso prefiero confirmarlo con Adrian. Puede [agendar 30 minutos con él](${CAL}) o escribir a sales@easyconnectai.net. La configuración del agente es US$149 para los primeros 10 clientes, luego US$199.`,
-    `I'd rather confirm that with Adrian. You can [book 30 minutes with him](${CAL}) or email sales@easyconnectai.net. Agent setup is US$149 for the first 10 clients, then US$199.`);
+  return r(`Eso prefiero confirmarlo con Adrian. Puede [agendar 30 minutos con él](${CAL}) o escribir a ${CONTACT_EMAIL}. La configuración del agente es US$149 para los primeros 10 clientes, luego US$199.`,
+    `I'd rather confirm that with Adrian. You can [book 30 minutes with him](${CAL}) or email ${CONTACT_EMAIL}. Agent setup is US$149 for the first 10 clients, then US$199.`);
 }

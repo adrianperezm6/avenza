@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CONTACT_EMAIL, getProducts, getSteps } from "@/lib/data";
 import { useLang, withLang } from "@/lib/i18n";
 import { GUIAS_LINKS } from "@/lib/blog/guias-links";
-import { CalendlyLink, pillDark } from "../Buttons";
+import { CalendlyLink, calIcon, heroBadge, heroCta, heroOutline, pillDark } from "../Buttons";
 import { LoopVideo } from "../LoopVideo";
 import { Avatar, ChannelPills, WorkflowSheet } from "../Mocks";
 import { CardFx, HeroChat, onTabKeys } from "./Fx";
@@ -58,25 +58,14 @@ function HandoffNote({ className = "mt-4 max-w-xl text-[15px] leading-relaxed te
 const arrow = (
   <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#4F5359]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
-const calIcon = (
-  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17" /></svg>
-);
 const waIcon = (
   <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z" /></svg>
 );
-
-/** Near-black two-line pill (existing hero strings). */
-const heroCta =
-  "inline-flex min-h-14 items-center gap-3 rounded-full bg-[#3A4FD1] py-2 pl-2.5 pr-6 text-left text-white transition hover:bg-[#3245AC] active:scale-[.98]";
 
 /** Same indigo pill as the primary CTA (one style). Used for WhatsApp-to-Adrian (954). */
 const waAdrianCta = heroCta;
 
 /* ---------- 1. Hero ---------- */
-/** Secondary outline pill next to the WhatsApp CTA (same height). */
-const heroOutline =
-  "inline-flex min-h-14 items-center gap-3 rounded-full border border-[#1F1E1C] bg-white py-2 pl-2.5 pr-6 text-left text-[#1F1E1C] transition hover:bg-[#F5F6F7] active:scale-[.98]";
-
 /**
  * Above the fold everything is static: badge, H1, subtext and CTAs paint with the HTML (no fade, no delay),
  * so mobile never shows a blank hero. Entrance motion is only used below the fold (.reveal).
@@ -86,8 +75,8 @@ function HeroSection() {
   return (
     <section data-cta-location="hero" className="relative overflow-hidden pb-12 pt-[calc(var(--header-h)+1.25rem)] md:pb-20 md:pt-[calc(var(--header-h)+2rem)]">
       <div className="relative mx-auto max-w-[1200px] px-5 text-center md:px-8">
-        <p className="mx-auto inline-flex max-w-full rounded-full border border-[#E4E6E9] bg-[#F5F6F7] px-4 py-1.5 text-[12.5px] font-medium text-[#4F5359] md:text-[13px]">{d.hero.badge}</p>
-        <HeroTitle text={d.tabs.title} className="h-display mx-auto mt-5 max-w-[22rem] text-[clamp(40px,6vw,76px)] leading-[1.04] md:mt-6 md:max-w-[52rem]" />
+        <p className={`mx-auto ${heroBadge}`}>{d.hero.badge}</p>
+        <HeroTitle text={d.hero.title} className="h-display mx-auto mt-5 max-w-[22rem] text-[clamp(40px,6vw,76px)] leading-[1.04] md:mt-6 md:max-w-[52rem]" />
         <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[#4F5359] md:text-lg">{d.hero.sub}</p>
         <div className="mt-6 flex flex-col items-center gap-3 md:mt-7">
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -100,8 +89,8 @@ function HeroSection() {
               <span className="text-[15px] font-medium">{d.hero.callCta}</span>
             </CalendlyLink>
           </div>
-          <Link href={withLang("/como-funciona", lang)} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-[#1F1E1C] underline-offset-4 hover:underline">
-            {d.hero.seeHow} {arrow}
+          <Link href={lang === "es" ? "/clinicas" : withLang("/como-funciona", lang)} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-[#1F1E1C] underline-offset-4 hover:underline">
+            {lang === "es" ? "Ver demo para clínicas" : d.hero.seeHow} {arrow}
           </Link>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:mt-8">
