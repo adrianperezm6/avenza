@@ -43,17 +43,31 @@ function Linkify({ text, en }: { text: string; en: boolean }) {
     return <span key={i}><a href={href} target="_blank" rel="noopener noreferrer" data-cta-location="chat" className={chip}>{md ? md[1] : linkLabel(href, en)}</a>{trail}</span>;
   })}</>;
 }
-export default function ChatWidget({ variant }: { variant?: 'us' } = {}) {
+type WidgetProps = { variant?: 'us'; footerLang?: 'es' | 'en' };
+export default function ChatWidget({ variant, footerLang }: WidgetProps = {}) {
   // The dedicated clinic page offers a short demo and a direct founder handoff.
   const pathname = usePathname();
   if (pathname === '/clinicas') return null;
-  return <SalesChat variant={variant} />;
+  return <SalesChat variant={variant} footerLang={footerLang} />;
 }
 
-function SalesChat({ variant }: { variant?: 'us' }) {
-  const { lang } = useLang(); const us = variant === 'us';
+function SalesChat({ variant, footerLang }: WidgetProps) {
+  const context = useLang();
+  const lang = footerLang ?? context.lang; const us = variant === 'us';
   const t = us ? { ...T.en, ...US.t } : (T[lang] ?? T.es);
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!footerLang) return;
+    const launcher = document.getElementById('assistant-launcher');
+    if (!launcher) return;
+    launcher.setAttribute('aria-expanded', String(open));
+    const toggle = () => {
+      if (!open) trackEvent('Chat Opened', { trigger: 'footer' });
+      setOpen(!open);
+    };
+    launcher.addEventListener('click', toggle);
+    return () => launcher.removeEventListener('click', toggle);
+  }, [footerLang, open]);
   const pathname = usePathname();
   const english = us || lang === 'en' || pathname === '/en/miami/whatsapp-ai-agent';
   const wa = us ? US.wa : english ? WA.en : WA.es;
@@ -93,7 +107,7 @@ function SalesChat({ variant }: { variant?: 'us' }) {
   const all: Message[] = [{ role: 'assistant', content: t.hello }, ...messages];
   const edge = { right: 'max(1rem, env(safe-area-inset-right, 0px))', bottom: 'max(1.25rem, env(safe-area-inset-bottom, 0px))' } as const;
   return <>
-    {open && <section aria-label="Chat Avenza" className="pop fixed z-[60] flex w-[min(380px,calc(100vw-2rem-env(safe-area-inset-right,0px)))] flex-col overflow-hidden rounded-3xl border border-[#E4E6E9] bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(31,30,28,.25)]" style={{ right: edge.right, bottom: 'calc(4.75rem + env(safe-area-inset-bottom, 0px))', maxHeight: 'calc(100svh - var(--header-h) - 5.5rem - env(safe-area-inset-bottom, 0px))', height: 'min(560px, calc(100svh - var(--header-h) - 5.5rem - env(safe-area-inset-bottom, 0px)))' }}>
+    {open && <section aria-label="Chat Avenza" className="pop fixed z-[60] flex w-[min(380px,calc(100vw-2rem-env(safe-area-inset-right,0px)))] flex-col overflow-hidden rounded-3xl border border-[#E4E6E9] bg-white/95 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(31,30,28,.25)]" style={{ right: edge.right, bottom: footerLang ? edge.bottom : 'calc(4.75rem + env(safe-area-inset-bottom, 0px))', maxHeight: 'calc(100svh - var(--header-h) - 5.5rem - env(safe-area-inset-bottom, 0px))', height: 'min(560px, calc(100svh - var(--header-h) - 5.5rem - env(safe-area-inset-bottom, 0px)))' }}>
       <header data-surface="dark" className="flex items-center gap-3 bg-[#1F1E1C] px-5 py-3 text-white">
         <div className="grid h-9 w-9 place-items-center rounded-full bg-white/20 font-semibold text-white">A</div>
         <div className="flex-1 leading-tight"><strong className="text-[15px] font-semibold">Avenza</strong><div className="flex items-center gap-1.5 text-[12px] text-white"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{t.status}</div></div>
@@ -114,8 +128,8 @@ function SalesChat({ variant }: { variant?: 'us' }) {
         <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-2 flex min-h-11 items-center justify-center rounded-full bg-[#1F1E1C] px-4 text-[14px] font-medium text-white hover:bg-[#3245AC]">{waLabel}</a>
       </div>
     </section>}
-    <button type="button" onClick={() => { if (!open) trackEvent('Chat Opened', { trigger: 'launcher' }); setOpen(!open); }} aria-label={open ? t.close : t.open} aria-expanded={open} className="fixed z-[60] grid h-14 w-14 place-items-center rounded-full bg-[#1F1E1C] text-white shadow-[0_8px_24px_-8px_rgba(31,30,28,.35)] transition hover:scale-105 active:scale-95" style={edge}>
+    {!footerLang && <button type="button" onClick={() => { if (!open) trackEvent('Chat Opened', { trigger: 'launcher' }); setOpen(!open); }} aria-label={open ? t.close : t.open} aria-expanded={open} className="fixed z-[60] grid h-14 w-14 place-items-center rounded-full bg-[#1F1E1C] text-white shadow-[0_8px_24px_-8px_rgba(31,30,28,.35)] transition hover:scale-105 active:scale-95" style={edge}>
       {open ? <span className="text-2xl">×</span> : <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.6 8.6 0 0 1-3.6-.8L4 20l1.3-3.5A7.3 7.3 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.1 8 7.5Z" /></svg>}
-    </button>
+    </button>}
   </>;
 }

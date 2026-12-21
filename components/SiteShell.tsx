@@ -1,5 +1,4 @@
-import { Instrument_Serif } from "next/font/google";
-import { GeistSans } from "geist/font/sans";
+import { brandFonts } from "@/lib/brand-fonts";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -8,21 +7,13 @@ import { LanguageProvider, type Lang } from "@/lib/i18n";
 import ChatWidget from "@/components/ChatWidget";
 import { Analytics } from "@/components/Analytics";
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
 /**
  * <html> shell shared by the route-group root layouts. Each group passes its own lang,
  * so no layout reads request headers and pages can be prerendered.
  */
 export function SiteShell({ lang, initialLang, children }: { lang: string; initialLang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={lang} className={`${GeistSans.variable} ${instrument.variable} h-full antialiased scroll-smooth`} suppressHydrationWarning>
+    <html lang={lang} className={`${brandFonts} h-full antialiased scroll-smooth`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"

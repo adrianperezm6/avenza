@@ -1,0 +1,410 @@
+{
+  "es": {
+    "title": "Soluciones Avenza",
+    "intro": "Diseñamos páginas web con chat integrado y configuramos agentes de atención por WhatsApp y correo. También te ayudamos a captar clientes, gestionar tu inventario, organizar tu CRM y automatizar procesos a medida.",
+    "services": [
+      {
+        "key": "websites",
+        "badge": null,
+        "heading": "Páginas web",
+        "copy": [
+          "Diseñamos páginas web para pequeñas empresas y renovamos sitios existentes. Primero te mostramos una maqueta para que veas cómo quedaría tu página. Si quieres, también integramos el agente de chat de Avenza."
+        ],
+        "labels": [
+          "Qué hace día a día"
+        ],
+        "features": [
+          "Diseño claro que funciona bien en el celular",
+          "Página nueva o rediseño de su sitio actual",
+          "Agente de chat incluido, conectado a WhatsApp y correo"
+        ],
+        "audience": [],
+        "tools": [],
+        "cta": "Agenda una llamada de 30 minutos",
+        "alt": "Dos personas trabajan juntas frente a una laptop en una oficina pequeña"
+      },
+      {
+        "key": "omnicanal",
+        "badge": "Más pedido",
+        "heading": "Agentes de atención omnicanal",
+        "copy": [
+          "Atienden a tus clientes por WhatsApp y correo desde un solo lugar, en minutos y a cualquier hora.",
+          "Si un cliente cambia de canal, el agente conserva el historial. Puede coordinar visitas, hacer seguimiento a cotizaciones y pasar la conversación a tu equipo cuando haga falta."
+        ],
+        "labels": [
+          "Qué hace día a día",
+          "Para quién",
+          "Integraciones"
+        ],
+        "features": [
+          "Responde en minutos por WhatsApp y correo, a cualquier hora, con el tono de tu marca",
+          "Mantiene un solo historial por cliente en ambos canales",
+          "Califica leads por necesidad, urgencia y presupuesto",
+          "Agenda visitas y reuniones directo en tu calendario",
+          "Hace seguimiento a cotizaciones y pedidos por el canal que prefiera el cliente",
+          "Pasa la conversación a una persona cuando hace falta"
+        ],
+        "audience": [
+          "Clínicas y consultorios",
+          "Inmobiliarias y brokers",
+          "Tiendas y comercios",
+          "Autos y concesionarios"
+        ],
+        "tools": [
+          "WhatsApp Business",
+          "Correo electrónico",
+          "Calendario",
+          "CRM",
+          "Webhooks"
+        ],
+        "cta": "Agendar llamada de 30 min",
+        "alt": "Mujer de perfil mirando hacia abajo, en blanco y negro"
+      },
+      {
+        "key": "leads",
+        "badge": "Crecimiento",
+        "heading": "Generación de leads",
+        "copy": [
+          "Tu equipo sabe a quién contactar primero.",
+          "Reunimos consultas de varios canales y preguntamos por el presupuesto, las necesidades y los plazos de cada cliente."
+        ],
+        "labels": [
+          "Qué hace día a día",
+          "Para quién",
+          "Integraciones"
+        ],
+        "features": [
+          "Captura leads desde web, anuncios, WhatsApp y correo",
+          "Califica por presupuesto, urgencia e interés",
+          "Entrega los leads calientes a tu CRM o a tu equipo",
+          "Nutre leads fríos con secuencias automáticas por WhatsApp y correo",
+          "Reporta volumen y calidad cada semana"
+        ],
+        "audience": [
+          "Equipos de ventas con metas de crecimiento",
+          "Inmobiliarias y concesionarios",
+          "Comercios con embudos digitales",
+          "Servicios que dependen de un flujo constante de clientes"
+        ],
+        "tools": [
+          "WhatsApp",
+          "Correo",
+          "Formularios web",
+          "Anuncios",
+          "CRM"
+        ],
+        "cta": "Agendar llamada de 30 min",
+        "alt": "Agente inmobiliaria muestra una vivienda a una pareja"
+      },
+      {
+        "key": "inventario",
+        "badge": "Operaciones",
+        "heading": "Gestión de inventario",
+        "copy": [
+          "Tu inventario se actualiza solo y te avisa cuándo reponer.",
+          "Sincronizamos stock, movimientos y umbrales de reposición para que no vendas lo que no tienes ni te quedes sin producto."
+        ],
+        "labels": [
+          "Qué hace día a día",
+          "Para quién",
+          "Integraciones"
+        ],
+        "features": [
+          "Actualiza el inventario casi en tiempo real",
+          "Avisa cuando el stock baja del umbral",
+          "Sincroniza el catálogo con tus canales de venta",
+          "Registra entradas y salidas automáticamente",
+          "Reporta rotación y productos críticos"
+        ],
+        "audience": [
+          "Tiendas y comercios",
+          "Autos con unidades en stock",
+          "Inmobiliarias con portafolio activo",
+          "Negocios con varios productos o ubicaciones"
+        ],
+        "tools": [
+          "ERP / POS",
+          "Hojas de cálculo",
+          "Alertas por WhatsApp y correo",
+          "Webhooks"
+        ],
+        "cta": "Agendar llamada de 30 min",
+        "alt": "Dueña de una tienda de barrio junto al mostrador"
+      },
+      {
+        "key": "crm",
+        "badge": "Datos",
+        "heading": "Bases de datos y CRM",
+        "copy": [
+          "Datos limpios, organizados y al día, sin trabajo manual.",
+          "Limpiamos, deduplicamos y mantenemos tu CRM al día para que cada lead y cada cliente tenga un historial confiable, y operamos tus datos de forma continua."
+        ],
+        "labels": [
+          "Qué hace día a día",
+          "Para quién",
+          "Integraciones"
+        ],
+        "features": [
+          "Limpia y deduplica contactos",
+          "Actualiza campos desde las conversaciones",
+          "Organiza el pipeline y sus etapas",
+          "Sincroniza las conversaciones de WhatsApp y correo con tu CRM",
+          "Exporta reportes listos para decidir"
+        ],
+        "audience": [
+          "Equipos que viven en el CRM",
+          "Negocios con datos dispersos en Excel",
+          "Empresas que migran de herramientas",
+          "Ventas que necesitan un pipeline confiable"
+        ],
+        "tools": [
+          "HubSpot",
+          "Salesforce",
+          "Hojas de cálculo",
+          "WhatsApp y correo"
+        ],
+        "cta": "Agendar llamada de 30 min",
+        "alt": "Pacientes en la recepción de una clínica"
+      },
+      {
+        "key": "custom",
+        "badge": "Enterprise",
+        "heading": "Planes a medida",
+        "copy": [
+          "Automatizaciones diseñadas para los procesos de tu empresa.",
+          "Cuando lo genérico no alcanza, diseñamos flujos, integraciones y agentes a la medida de tus procesos y sistemas. Cada plan se define por empresa. Desde $149."
+        ],
+        "labels": [
+          "Qué hace día a día",
+          "Para quién",
+          "Integraciones"
+        ],
+        "features": [
+          "Entendemos tu proceso actual",
+          "Diseñamos la automatización a tu medida",
+          "Construimos e integramos con tus sistemas",
+          "Soporte y evolución continua"
+        ],
+        "audience": [
+          "Empresas con procesos únicos",
+          "Operaciones con varias sedes o marcas",
+          "Equipos que ya probaron herramientas genéricas",
+          "Negocios que necesitan un plan Enterprise"
+        ],
+        "tools": [
+          "APIs propias",
+          "ERP",
+          "CRM",
+          "WhatsApp y correo",
+          "Webhooks"
+        ],
+        "cta": "Agendar llamada de 30 min",
+        "alt": "Manos de un equipo trabajando con laptops y notas"
+      }
+    ]
+  },
+  "en": {
+    "title": "Avenza Solutions",
+    "intro": "We design websites with built-in chat and set up customer service agents for WhatsApp and email. We also help you find leads, manage inventory, organize your CRM and automate your own workflows.",
+    "services": [
+      {
+        "key": "websites",
+        "badge": null,
+        "heading": "Websites",
+        "copy": [
+          "We build and redesign websites for small businesses. You get a mockup to review first. We can also add Avenza’s chat agent to answer questions in English and Spanish."
+        ],
+        "labels": [
+          "What it does day to day"
+        ],
+        "features": [
+          "Clean design that works well on phones",
+          "New site or a redesign of your current one",
+          "Chat agent built in, connected to WhatsApp and email"
+        ],
+        "audience": [],
+        "tools": [],
+        "cta": "Book a 30-minute call",
+        "alt": "Two people working together at a laptop in a small office"
+      },
+      {
+        "key": "omnicanal",
+        "badge": "Most requested",
+        "heading": "Omnichannel customer agents",
+        "copy": [
+          "They answer your customers on WhatsApp and email from one place, within minutes, at any hour.",
+          "When a customer switches channels, the agent keeps the conversation history. It can book visits, follow up on quotes and bring in a person when needed."
+        ],
+        "labels": [
+          "What it does day to day",
+          "Who it's for",
+          "Integrations"
+        ],
+        "features": [
+          "Replies within minutes on WhatsApp and email, at any hour, in your brand's voice",
+          "Keeps one history per customer across every channel",
+          "Qualifies leads by need, urgency and budget",
+          "Books visits and meetings straight into your calendar",
+          "Follows up on quotes and orders on the customer's preferred channel",
+          "Hands the conversation to a person when needed"
+        ],
+        "audience": [
+          "Clinics and medical offices",
+          "Real estate agencies and brokers",
+          "Retail stores",
+          "Car dealers"
+        ],
+        "tools": [
+          "WhatsApp Business",
+          "Email",
+          "Calendar",
+          "CRM",
+          "Webhooks"
+        ],
+        "cta": "Book a 30-min call",
+        "alt": "Woman in profile looking down, in black and white"
+      },
+      {
+        "key": "leads",
+        "badge": "Growth",
+        "heading": "Lead generation",
+        "copy": [
+          "Your team knows whom to contact first.",
+          "We collect inquiries from several channels and ask about each customer’s budget, needs and timing."
+        ],
+        "labels": [
+          "What it does day to day",
+          "Who it's for",
+          "Integrations"
+        ],
+        "features": [
+          "Captures leads from your website, ads, WhatsApp and email",
+          "Qualifies by budget, urgency and interest",
+          "Delivers hot leads to your CRM or your team",
+          "Nurtures cold leads with automated WhatsApp and email sequences",
+          "Reports volume and quality every week"
+        ],
+        "audience": [
+          "Sales teams with growth targets",
+          "Real estate agencies and dealerships",
+          "Stores with digital funnels",
+          "Services that depend on a steady flow of customers"
+        ],
+        "tools": [
+          "WhatsApp",
+          "Email",
+          "Web forms",
+          "Ads",
+          "CRM"
+        ],
+        "cta": "Book a 30-min call",
+        "alt": "Real estate agent showing a home to a couple"
+      },
+      {
+        "key": "inventario",
+        "badge": "Operations",
+        "heading": "Inventory management",
+        "copy": [
+          "Your inventory updates itself and tells you when to restock.",
+          "We sync stock, movements and restock thresholds so you don't sell what you don't have or run out of product."
+        ],
+        "labels": [
+          "What it does day to day",
+          "Who it's for",
+          "Integrations"
+        ],
+        "features": [
+          "Updates inventory in near real time",
+          "Alerts you when stock drops below the threshold",
+          "Syncs the catalog with your sales channels",
+          "Logs stock in and out automatically",
+          "Reports turnover and critical products"
+        ],
+        "audience": [
+          "Retail stores",
+          "Car dealers with units in stock",
+          "Real estate agencies with an active portfolio",
+          "Businesses with multiple products or locations"
+        ],
+        "tools": [
+          "ERP / POS",
+          "Spreadsheets",
+          "WhatsApp and email alerts",
+          "Webhooks"
+        ],
+        "cta": "Book a 30-min call",
+        "alt": "Shop owner at the counter of a neighborhood store"
+      },
+      {
+        "key": "crm",
+        "badge": "Data",
+        "heading": "Databases and CRM",
+        "copy": [
+          "Clean, organized, up-to-date data, with no manual work.",
+          "We clean, deduplicate and keep your CRM up to date so every lead and customer has a reliable history, and we run your data operations continuously."
+        ],
+        "labels": [
+          "What it does day to day",
+          "Who it's for",
+          "Integrations"
+        ],
+        "features": [
+          "Cleans and deduplicates contacts",
+          "Updates fields from conversations",
+          "Organizes the pipeline and its stages",
+          "Syncs WhatsApp and email conversations with your CRM",
+          "Exports reports ready for decision-making"
+        ],
+        "audience": [
+          "Teams that live in the CRM",
+          "Businesses with data scattered across Excel files",
+          "Companies migrating between tools",
+          "Sales teams that need a reliable pipeline"
+        ],
+        "tools": [
+          "HubSpot",
+          "Salesforce",
+          "Spreadsheets",
+          "WhatsApp and email"
+        ],
+        "cta": "Book a 30-min call",
+        "alt": "Patients in a clinic reception"
+      },
+      {
+        "key": "custom",
+        "badge": "Enterprise",
+        "heading": "Custom plans",
+        "copy": [
+          "Automations designed around your company's processes.",
+          "When off-the-shelf isn't enough, we design flows, integrations and agents tailored to your processes and systems. Every plan is defined per company. From $149."
+        ],
+        "labels": [
+          "What it does day to day",
+          "Who it's for",
+          "Integrations"
+        ],
+        "features": [
+          "We understand your current process",
+          "We design the automation around you",
+          "We build and integrate with your systems",
+          "Ongoing support and evolution"
+        ],
+        "audience": [
+          "Companies with unique processes",
+          "Operations with multiple locations or brands",
+          "Teams that already tried generic tools",
+          "Businesses that need an Enterprise plan"
+        ],
+        "tools": [
+          "Your own APIs",
+          "ERP",
+          "CRM",
+          "WhatsApp and email",
+          "Webhooks"
+        ],
+        "cta": "Book a 30-min call",
+        "alt": "A team's hands working with laptops and notes"
+      }
+    ]
+  }
+}

@@ -35,7 +35,12 @@ export function openCalendlyPopup(base = CALENDLY) {
   const script = document.createElement("script");
   script.src = WIDGET;
   script.async = true;
-  script.onload = () => w.Calendly?.initPopupWidget({ url });
-  script.onerror = () => window.open(url, "_blank", "noopener,noreferrer");
+  // Opening a new window after downloading the script can trip popup blockers.
+  const fallback = () => window.location.assign(url);
+  script.onload = () => {
+    if (w.Calendly?.initPopupWidget) w.Calendly.initPopupWidget({ url });
+    else fallback();
+  };
+  script.onerror = fallback;
   document.body.appendChild(script);
 }

@@ -1,3 +1,4 @@
+import { marketingPairs } from "@/lib/marketing/routes.mjs";
 import { POST_SLUGS } from "@/lib/blog/slugs";
 
 /**
@@ -8,12 +9,8 @@ import { POST_SLUGS } from "@/lib/blog/slugs";
 export const SITE = "https://avenza.io";
 
 export const ROUTE_PAIRS: readonly (readonly [es: string, en: string])[] = [
-  ["/", "/en"],
-  ["/soluciones", "/en/solutions"],
-  ["/como-funciona", "/en/how-it-works"],
-  ["/resultados", "/en/results"],
-  ["/blog", "/en/blog"],
-  ["/contacto", "/en/contact"],
+  ...marketingPairs.map(([es, en]) => [es, en] as const),
+  ["/blog/archivo", "/en/blog/archive"],
   ["/miami/agente-ia-whatsapp", "/en/miami/whatsapp-ai-agent"],
   // Blog articles: /blog/<slug-es> ⇄ /en/blog/<slug-en> (CMO's English translations)
   ...POST_SLUGS.map(([es, en]) => [`/blog/${es}`, `/en/blog/${en}`] as const),

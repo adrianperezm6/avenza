@@ -1,0 +1,17 @@
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./styles.css" layer(base);
+@import "./solutions.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../ChatWidget.tsx";
+
+:root { --header-h: var(--height); }
+#assistant-launcher { font: inherit; color: var(--muted); font-size: .95rem; }
+#assistant-launcher:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+@layer base {
+  .web-assistant, .web-assistant * { border: 0 solid; }
+  .web-assistant :is(input,button) { font: inherit; }
+  .web-assistant input { min-width: 0; }
+  .web-assistant header { position: static; }
+  .web-assistant .dot-blink span { display: inline-block; margin-inline: 2px; width: 6px; height: 6px; background: var(--muted); border-radius: 50%; }
+}
