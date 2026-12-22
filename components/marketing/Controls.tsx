@@ -7,6 +7,9 @@ import { withUtms } from "@/lib/attribution";
 import { openCalendlyPopup } from "@/lib/calendly";
 import ChatWidget from "@/components/ChatWidget";
 
+// Keep one start per playback, including when React reattaches the listeners.
+const activePlays = new WeakSet<HTMLVideoElement>();
+
 function attachControls() {
   const controller = new AbortController();
   const options = { signal: controller.signal };
@@ -76,8 +79,20 @@ function attachControls() {
       video.pause();
     }
     window.addEventListener("pagehide", () => video.pause(), options);
-    video.addEventListener("playing", () => trackEvent("Demo Video Started"), { ...options, once: true });
-    video.addEventListener("ended", () => trackEvent("Demo Video Ended"), options);
+    const start = () => {
+      if (activePlays.has(video)) return;
+      activePlays.add(video);
+      trackEvent("Demo Video Started", { autoplay_enabled: video.autoplay });
+    };
+    video.addEventListener("playing", start, options);
+    video.addEventListener("ended", () => {
+      activePlays.delete(video);
+      trackEvent("Demo Video Ended", { autoplay_enabled: video.autoplay });
+    }, options);
+    // Muted autoplay can start before hydration and before the first listener.
+    if (!video.paused && !video.ended && (video.played.length > 0 || video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)) {
+      start();
+    }
   }
   return () => controller.abort();
 }

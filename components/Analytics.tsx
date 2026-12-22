@@ -14,7 +14,7 @@ function ctaKind(url: URL): string | null {
   if (h.includes("calendly.com")) return "calendly";
   if (h === "wa.me" || h.includes("whatsapp.com")) return "whatsapp";
   if (url.protocol === "mailto:" || url.protocol === "tel:") return "contact";
-  if (url.origin === window.location.origin && url.pathname.startsWith("/contacto")) return "contact";
+  if (url.origin === window.location.origin && /^\/(?:contacto|en\/contact)\/?$/.test(url.pathname)) return "contact";
   return null;
 }
 
