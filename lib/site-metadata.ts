@@ -14,7 +14,7 @@ export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: es.meta.home.title,
   description: es.meta.home.description,
-  keywords: "omnicanal,WhatsApp,correo,atención al cliente,automatización,CRM,leads,NYC",
+  robots: { "max-image-preview": "large" },
   authors: [{ name: "Avenza" }],
   openGraph: {
     title: es.meta.home.title,

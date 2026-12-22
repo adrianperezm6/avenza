@@ -1,16 +1,8 @@
 import Link from "next/link";
-import { OG_IMAGE } from "@/lib/site-metadata";
+import { landingMetadata } from "@/lib/landing-pages";
+import { LandingData } from "@/components/LandingData";
 
-const canonical = "https://avenza.io/ecuador/agente-ia-whatsapp";
-const title = "Agente de IA para WhatsApp en Ecuador | Avenza";
-const description = "Agente de IA que responde por WhatsApp y correo a compañías en Ecuador: califica clientes y agenda citas. Desde $149, con garantía de 30 días.";
-
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical },
-  openGraph: { title, description, url: canonical, locale: "es_EC", type: "website", images: [OG_IMAGE] },
-};
+export const metadata = landingMetadata("ecuador", "es");
 
 const faqs = [
   ["¿Funciona con mi número de WhatsApp actual?", "Puede usar su número actual o uno nuevo. Lo vemos con usted en la llamada de 30 minutos y le explicamos las opciones."],
@@ -28,7 +20,6 @@ const jsonLd = [
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   },
-  { "@context": "https://schema.org", "@type": "Organization", name: "Avenza", legalName: "Digital Drive Solutions LLC", url: "https://avenza.io", founder: { "@type": "Person", name: "Adrian Perez" } },
   { "@context": "https://schema.org", "@type": "Service", name: "Agente de IA para WhatsApp y correo", serviceType: "Agente de IA para WhatsApp y correo", provider: { "@type": "Organization", name: "Avenza", url: "https://avenza.io" }, areaServed: { "@type": "Country", name: "Ecuador" } },
 ];
 
@@ -38,8 +29,9 @@ function CallLink() {
 
 export default function AgenteIaWhatsappEcuadorPage() {
   return <>
+    <LandingData name="ecuador" lang="es" />
     {jsonLd.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}
-    <main className="px-5 pb-20 pt-32 md:px-8 md:pt-44">
+    <div className="px-5 pb-20 pt-32 md:px-8 md:pt-44">
       <div className="mx-auto max-w-5xl">
         <p className="mb-5 text-sm text-[#4F5359]"><Link href="/" className="hover:text-[#1F1E1C]">Avenza</Link> / Ecuador</p>
         <header className="max-w-4xl">
@@ -94,6 +86,6 @@ export default function AgenteIaWhatsappEcuadorPage() {
         <section className="mt-16 rounded-[32px] bg-[#F5F6F7] p-7 md:p-12"><h2 className="h-section text-3xl md:text-5xl">Agenda tu llamada de 30 minutos</h2><p className="mt-6 max-w-4xl leading-relaxed text-[#4F5359]">Agenda una llamada de 30 minutos con Adrian Perez, fundador de Avenza. Le mostramos cómo quedaría su sitio web con el chat integrado y cómo respondería el agente a sus clientes por WhatsApp y correo. Desde $149, con garantía de 30 días.</p><div className="mt-7"><CallLink /></div></section>
         <nav aria-label="Enlaces relacionados" className="mt-10 flex gap-6 text-sm text-[#4F5359]"><Link href="/" className="underline underline-offset-4 hover:text-[#1F1E1C]">Inicio</Link><Link href="/contacto" className="underline underline-offset-4 hover:text-[#1F1E1C]">Contacto</Link></nav>
       </div>
-    </main>
+    </div>
   </>;
 }

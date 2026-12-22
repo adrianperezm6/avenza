@@ -43,7 +43,7 @@ export function Footer() {
         <div className="text-[15px]">
           <p className="mb-4 font-medium">{d.footer.forWhomTitle}</p>
           <ul className="space-y-3 text-white/60">
-            {d.footer.forWhom.map((x) => <li key={x}>{x === "Clínicas" ? <Link className="hover:text-white" href="/clinicas">{x}</Link> : x}</li>)}
+            {d.footer.forWhom.map((x) => <li key={x}>{(x === "Clínicas" || x === "Clinics") ? <Link className="hover:text-white" href={withLang("/clinicas", lang)}>{x}</Link> : x}</li>)}
           </ul>
         </div>
         <div className="text-[15px]">

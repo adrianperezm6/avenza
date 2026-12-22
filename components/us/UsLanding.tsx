@@ -319,8 +319,9 @@ export function UsLanding() {
         </div>
         <div className={`${wrap} border-t border-white/10 py-6 text-xs text-white/70`}>
           <p className="mb-3 flex flex-wrap gap-5">
-            <Link className="inline-flex min-h-11 items-center py-3 hover:text-white" href="/privacidad?lang=en">Privacy policy</Link>
-            <Link className="inline-flex min-h-11 items-center py-3 hover:text-white" href="/eliminacion-datos?lang=en">Data deletion</Link>
+            <Link className="inline-flex min-h-11 items-center py-3 hover:text-white" href="/estados-unidos" hrefLang="es-US" lang="es">Español</Link>
+            <Link className="inline-flex min-h-11 items-center py-3 hover:text-white" href="/en/privacy">Privacy policy</Link>
+            <Link className="inline-flex min-h-11 items-center py-3 hover:text-white" href="/en/data-deletion">Data deletion</Link>
           </p>
           <p>Avenza is a brand of Digital Drive Solutions LLC. © 2026 Digital Drive Solutions LLC.</p>
         </div>

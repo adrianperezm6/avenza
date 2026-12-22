@@ -1,3 +1,4 @@
+import { SiteData } from "@/components/SearchData";
 import { Instrument_Serif } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
@@ -14,29 +15,15 @@ const instrument = Instrument_Serif({
 });
 
 /**
- * <html> shell for /en/us only. Language is pinned to English (lang="en", provider initialLang="en"),
+ * <html> shell for /en/us only. Language is pinned to English (lang="en-US", provider initialLang="en"),
  * no ES/EN toggle, and the chat widget is the "us" variant (954 line, Adrian answers).
  */
 export function UsShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${instrument.variable} h-full antialiased scroll-smooth`} suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Avenza",
-              url: "https://avenza.io",
-              legalName: "Digital Drive Solutions LLC",
-              logo: "https://avenza.io/logo.png",
-            }),
-          }}
-        />
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="en-US" className={`${GeistSans.variable} ${instrument.variable} h-full antialiased scroll-smooth`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        <SiteData />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <LanguageProvider initialLang="en">
           {children}
           <ChatWidget variant="us" />

@@ -11,7 +11,6 @@ export function LangToggle({ className = "" }: { className?: string }) {
   const { lang, setLang, d } = useLang();
   const pathname = usePathname() || "/";
   const exact = pairOf(pathname);
-  // Spanish articles have no English version: EN goes to the English blog index instead of a client-side no-op.
   const fallback = !exact && lang === "es" ? enSwitchTarget(pathname) : null;
   const pair = exact ?? (fallback ? { lang: "en" as Lang, path: fallback.path } : null);
   const opts: { v: Lang; short: string; label: string }[] = [

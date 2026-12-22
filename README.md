@@ -10,6 +10,12 @@ The six main navigation items and all secondary tabs have real page URLs. The bl
 
 Run `npm run build`, then `npm run guard:prod`. With `npm start` running, use `node scripts/check-marketing.mjs` to check sitemap URLs, internal links, assets, video seeking, RSS and redirects. Supply the deployment origin as an argument to check a published version.
 
+## Search and translation checks
+
+Each public page has a permanent URL in both languages. Keep the path pair in `lib/i18n/routes.ts` or `lib/marketing/routes.mjs` so the XML sitemap, language links and redirects use the same paths. Marketing metadata lives in `lib/marketing/search.ts`, regional and policy metadata in `lib/landing-pages.ts` and article titles in `lib/blog/seo.ts`. Each journal edition serves its own RSS feed.
+
+Run `node scripts/check-seo.mjs http://127.0.0.1:3000` against a running production build after editing content. The script checks the server-rendered HTML, reciprocal language links, canonical URLs, unique titles and descriptions, structured data, internal links, images, video metadata, redirects and both feeds. Pass the public origin after deploying to repeat the checks.
+
 ## Getting Started
 
 ### Prerequisites

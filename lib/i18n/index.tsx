@@ -1,6 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { es, type Dict } from "./es";
 import { en } from "./en";
 import { toEn } from "./routes";
@@ -9,74 +8,20 @@ export type Lang = "es" | "en";
 const KEY = "avenza-lang";
 const dicts: Record<Lang, Dict> = { es, en };
 
-/** ready: the client has applied /en, ?lang=en or the saved choice (lets media wait for the final language). */
 type Ctx = { lang: Lang; d: Dict; setLang: (l: Lang) => void; ready: boolean };
 const LangCtx = createContext<Ctx>({ lang: "es", d: es, setLang: () => {}, ready: true });
 
-const routeMeta: Record<string, keyof Dict["meta"]> = {
-  "/": "home",
-  "/en": "home",
-  "/soluciones": "soluciones",
-  "/como-funciona": "comoFunciona",
-  "/resultados": "resultados",
-  "/contacto": "contacto",
-};
-
-/**
- * The language comes from the URL. Spanish routes render Spanish and /en/... routes render English on the
- * server; the ES/EN switch navigates between the paired URLs (lib/i18n/routes.ts). Pages with no English
- * URL yet (privacy, data deletion...) still accept ?lang=en and switch on the client.
- */
+// Public routes are rendered in the requested language on the server. The
+// proxy redirects old ?lang=en links before rendering. Keep the local toggle
+// for unmapped views such as the global not-found page.
 export function LanguageProvider({ children, initialLang = "es" }: { children: React.ReactNode; initialLang?: Lang }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
-  const [ready, setReady] = useState(false);
-  const pathname = usePathname();
-  const choice = useRef<{ path: string; at: number } | null>(null);
-  const effectAt = useRef(0);
-
-  useEffect(() => {
-    setReady(true);
-    const path = window.location.pathname.replace(/\/$/, "") || "/";
-    const pickedHere =
-      choice.current !== null &&
-      (choice.current.path.replace(/\/$/, "") || "/") === path &&
-      choice.current.at > effectAt.current;
-    effectAt.current = performance.now();
-    if (pickedHere) return;
-    const queryLang = new URLSearchParams(window.location.search).get("lang");
-    if (queryLang === "en" && initialLang === "es" && !toEn(path)) {
-      setLangState("en");
-      try { localStorage.setItem(KEY, "en"); } catch {}
-      return;
-    }
-    setLangState(initialLang);
-  }, [pathname, initialLang]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    const key = routeMeta[(pathname || "/").replace(/\/$/, "") || "/"];
-    if (!key) return;
-    const m = dicts[lang].meta[key];
-    const apply = () => {
-      if (document.title !== m.title) document.title = m.title;
-      const el = document.querySelector('meta[name="description"]');
-      if (el && el.getAttribute("content") !== m.description) el.setAttribute("content", m.description);
-    };
-    apply();
-    // Next may re-apply its (Spanish) metadata after hydration; keep the selected language.
-    const mo = new MutationObserver(apply);
-    mo.observe(document.head, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["content"] });
-    const t = window.setTimeout(() => mo.disconnect(), 4000);
-    return () => { mo.disconnect(); window.clearTimeout(t); };
-  }, [lang, pathname]);
-
-  const setLang = useCallback((l: Lang) => {
-    choice.current = { path: window.location.pathname, at: performance.now() };
-    setLangState(l);
-    try { localStorage.setItem(KEY, l); } catch {}
+  const setLang = useCallback((choice: Lang) => {
+    setLangState(choice);
+    if (document.documentElement.lang.split("-")[0] !== choice) document.documentElement.lang = choice;
+    try { localStorage.setItem(KEY, choice); } catch {}
   }, []);
-
-  const value = useMemo(() => ({ lang, d: dicts[lang], setLang, ready }), [lang, setLang, ready]);
+  const value = useMemo(() => ({ lang, d: dicts[lang], setLang, ready: true }), [lang, setLang]);
   return <LangCtx.Provider value={value}>{children}</LangCtx.Provider>;
 }
 

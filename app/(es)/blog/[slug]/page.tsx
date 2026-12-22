@@ -1,3 +1,5 @@
+import { articleSearch } from "@/lib/blog/seo";
+import { Breadcrumbs, JsonLd } from "@/components/SearchData";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -7,7 +9,6 @@ import { Halftone } from "@/components/blog/Halftone";
 import { CoverFigure } from "@/components/blog/CoverFigure";
 import { COVERS, coverUrl } from "@/lib/blog/covers";
 import { Md } from "@/components/blog/Md";
-import { SEO_TITLE, AGENT_PAGE } from "@/lib/blog/seo";
 import { alternatesFor } from "@/lib/i18n/routes";
 
 /** Artículos con portada real (PNG en public/blog/og) en vez del semitono generado. Valor = pie de foto. */
@@ -20,30 +21,33 @@ export function generateStaticParams() { return posts.map((p) => ({ slug: p.slug
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPost((await params).slug); if (!p) return {};
+  const { title, description } = articleSearch(p.slug, "es", p.title, p.dek);
   return {
-    title: `${SEO_TITLE[p.slug] ?? p.title} | El Diario de Avenza`, description: p.dek,
+    title: title + " | Avenza", description,
     alternates: alternatesFor(`/blog/${p.slug}`, "es"),
     authors: [{ name: "Adrian Perez" }],
-    twitter: { card: "summary_large_image", title: SEO_TITLE[p.slug] ?? p.title, description: p.dek, images: [{ url: coverUrl(p.slug), alt: COVERS[p.slug].alt }] },
-    openGraph: { title: SEO_TITLE[p.slug] ?? p.title, description: p.dek, url: `https://avenza.io/blog/${p.slug}`, images: [{ url: coverUrl(p.slug), width: 1200, height: 630, alt: COVERS[p.slug].alt }], type: "article", publishedTime: `${p.date}T00:00:00-04:00`, authors: ["Adrian Perez"], locale: "es_EC" },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: coverUrl(p.slug), alt: COVERS[p.slug].alt }] },
+    openGraph: { siteName: "Avenza", title, description, url: `https://avenza.io/blog/${p.slug}`, images: [{ url: coverUrl(p.slug), width: 1200, height: 630, alt: COVERS[p.slug].alt }], type: "article", publishedTime: `${p.date}T00:00:00-04:00`, authors: ["Adrian Perez"], locale: "es_EC" },
   };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getPost((await params).slug); if (!p) notFound();
   const url = `https://avenza.io/blog/${p.slug}`;
+  const { title, description } = articleSearch(p.slug, "es", p.title, p.dek);
   const ld = {
     "@context": "https://schema.org", "@type": p.section === "Noticias" ? "NewsArticle" : "Article",
-    headline: p.title, description: p.dek, datePublished: `${p.date}T00:00:00-04:00`, dateModified: `${p.date}T00:00:00-04:00`, inLanguage: "es",
+    headline: p.title, description, datePublished: `${p.date}T00:00:00-04:00`, dateModified: `${p.date}T00:00:00-04:00`, inLanguage: "es",
     mainEntityOfPage: url, image: { "@type": "ImageObject", url: coverUrl(p.slug), width: 1200, height: 630, caption: COVERS[p.slug].alt },
-    author: { "@type": "Person", name: "Adrian Perez", jobTitle: "fundador" },
-    publisher: { "@type": "Organization", name: "Avenza", logo: { "@type": "ImageObject", url: "https://avenza.io/logo.png" } },
+    author: { "@type": "Person", name: (p.author ?? DEFAULT_AUTHOR).split(",")[0], jobTitle: "fundador" },
+    publisher: { "@type": "Organization", "@id": "https://avenza.io/#organization", name: "Avenza", logo: { "@type": "ImageObject", url: "https://avenza.io/logo.png" } },
     citation: p.sources.map((s) => s.url),
   };
-  const others = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const others = posts.filter(x => x.slug !== p.slug).sort((a, b) => Number(b.section === p.section) - Number(a.section === p.section)).slice(0, 3);
   return (
     <div className="np">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd value={ld} />
+      <Breadcrumbs path={"/blog/" + p.slug} title={title} lang="es" parent={["/blog", "El Diario de Avenza"]} />
       <div className="np-page">
         <Masthead small />
         <article className="np-article">
@@ -57,7 +61,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <h2 className="np-label">Fuentes</h2>
             <ol>{p.sources.map((s) => <li key={s.url + s.title}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ol>
           </section>}
-          {p.section === "Guías" && <p className="np-by np-rule-t" style={{ paddingTop: 10 }}>Conoce el <Link href={AGENT_PAGE} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>agente de IA de Avenza para WhatsApp</Link> · Más guías: {posts.filter((g) => g.section === "Guías" && g.slug !== p.slug).map((g, i) => <span key={g.slug}>{i ? " · " : ""}<Link href={`/blog/${g.slug}`} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{SEO_TITLE[g.slug] ?? g.title}</Link></span>)}</p>}
+          {p.section === "Guías" && <p className="np-by np-rule-t" style={{ paddingTop: 10 }}>Conoce el <Link href="/atencion" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>agente de IA de Avenza para WhatsApp</Link> · Más guías: {posts.filter((g) => g.section === "Guías" && g.slug !== p.slug).map((g, i) => <span key={g.slug}>{i ? " · " : ""}<Link href={`/blog/${g.slug}`} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{articleSearch(g.slug, "es", g.title, g.dek).title}</Link></span>)}</p>}
         </article>
         <section className="np-band">
           <h3 className="np-label">Más en el Diario</h3>

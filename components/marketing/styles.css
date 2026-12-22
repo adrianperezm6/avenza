@@ -570,3 +570,6 @@ nav>a[aria-current=page]{color:var(--brand);text-decoration:underline;text-decor
  .logos .gcal{font-size:.86rem;gap:4px}
  .logos .wa,.logos .gcal img{width:23px;height:23px}
 }
+
+.next-link{display:inline-block;color:var(--brand);margin-top:20px;text-decoration:underline;text-underline-offset:4px}
+.sector-text .sector-topic{font-size:.95rem;color:var(--brand);font-weight:530;margin:0 0 12px}

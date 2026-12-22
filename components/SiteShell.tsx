@@ -1,3 +1,4 @@
+import { SiteData } from "@/components/SearchData";
 import { brandFonts } from "@/lib/brand-fonts";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { Navigation } from "@/components/Navigation";
@@ -14,23 +15,9 @@ import { Analytics } from "@/components/Analytics";
 export function SiteShell({ lang, initialLang, children }: { lang: string; initialLang: Lang; children: React.ReactNode }) {
   return (
     <html lang={lang} className={`${brandFonts} h-full antialiased scroll-smooth`} suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Avenza",
-              url: "https://avenza.io",
-              legalName: "Digital Drive Solutions LLC",
-              logo: "https://avenza.io/logo.png",
-            }),
-          }}
-        />
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body className="min-h-full flex flex-col">
+        <SiteData />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <LanguageProvider initialLang={initialLang}>
           <Navigation />
           <RevealInit />

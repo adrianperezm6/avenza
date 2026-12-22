@@ -4,7 +4,6 @@ import { POST_SLUGS } from "@/lib/blog/slugs";
 /**
  * Spanish page ⇄ English page pairs. One source for the ES/EN switch, internal links,
  * hreflang alternates, the sitemap and the ?lang=en → /en/... 301s (proxy.ts).
- * Pages missing here have no English URL yet (privacy, data deletion, Ecuador...).
  */
 export const SITE = "https://avenza.io";
 
@@ -12,6 +11,11 @@ export const ROUTE_PAIRS: readonly (readonly [es: string, en: string])[] = [
   ...marketingPairs.map(([es, en]) => [es, en] as const),
   ["/blog/archivo", "/en/blog/archive"],
   ["/miami/agente-ia-whatsapp", "/en/miami/whatsapp-ai-agent"],
+  ["/clinicas", "/en/ecuador/clinics"],
+  ["/ecuador/agente-ia-whatsapp", "/en/ecuador/whatsapp-ai-agent"],
+  ["/estados-unidos", "/en/us"],
+  ["/privacidad", "/en/privacy"],
+  ["/eliminacion-datos", "/en/data-deletion"],
   // Blog articles: /blog/<slug-es> ⇄ /en/blog/<slug-en> (CMO's English translations)
   ...POST_SLUGS.map(([es, en]) => [`/blog/${es}`, `/en/blog/${en}`] as const),
 ];
@@ -42,7 +46,7 @@ export function pairOf(path: string): { lang: "es" | "en"; path: string } | null
 /** A Spanish article page (/blog/<slug>). */
 export function isPostPath(path: string): boolean {
   const p = clean(path);
-  return /^\/blog\/[^/]+$/.test(p) && p !== "/blog/rss.xml";
+  return /^\/blog\/[^/]+$/.test(p) && p !== "/blog/rss.xml" && p !== "/blog/archivo";
 }
 
 /**
@@ -53,20 +57,26 @@ export function isPostPath(path: string): boolean {
 export function enSwitchTarget(path: string): { path: string; translated: boolean } | null {
   const en = toEn(path);
   if (en) return { path: en, translated: true };
-  // The Spanish clinic offer has no English counterpart. Link to the English home page.
-  if (clean(path) === "/clinicas") return { path: "/en", translated: false };
   if (isPostPath(path)) return { path: toEn("/blog") as string, translated: false };
   return null;
 }
 
-/** metadata.alternates for one page of a pair: canonical + hreflang es / en / x-default (Spanish). */
+/** Region-specific pages pair with translations serving that same market. */
+export function regionFor(esPath: string) {
+  if (["/miami/agente-ia-whatsapp", "/estados-unidos"].includes(esPath)) return "US";
+  if (["/clinicas", "/ecuador/agente-ia-whatsapp"].includes(esPath)) return "EC";
+  return null;
+}
+
 export function alternatesFor(esPath: string, lang: "es" | "en") {
   const en = toEn(esPath);
   if (!en) return { canonical: `${SITE}${esPath === "/" ? "/" : esPath}` };
   const esUrl = `${SITE}${esPath}`;
   const enUrl = `${SITE}${en}`;
+  const country = regionFor(esPath);
+  const region = country ? "-" + country : "";
   return {
     canonical: lang === "en" ? enUrl : esUrl,
-    languages: { es: esUrl, en: enUrl, "x-default": esUrl },
+    languages: { ["es" + region]: esUrl, ["en" + region]: enUrl, "x-default": esPath === "/estados-unidos" ? enUrl : esUrl },
   };
 }

@@ -29,7 +29,6 @@ export function MiamiPage({ copy, english = false }: { copy: string; english?: b
   });
   const schema = [
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-    { "@context": "https://schema.org", "@type": "Organization", name: "Avenza", legalName: "Digital Drive Solutions LLC", url: "https://avenza.io", founder: { "@type": "Person", name: "Adrian Perez" } },
     ...[english ? "Website design" : "Diseño web", english ? "AI agent (email and WhatsApp)" : "Agente de IA (correo y WhatsApp)"].map((name) => ({ "@context": "https://schema.org", "@type": "Service", name, serviceType: name, provider: { "@type": "Organization", name: "Avenza", url: "https://avenza.io" }, areaServed: (english ? enAreas : esAreas).map((area) => ({ "@type": "Place", name: area })) })),
   ];
 
@@ -61,7 +60,7 @@ export function MiamiPage({ copy, english = false }: { copy: string; english?: b
     }
     if (/^\*\*\[.*\]\*\*/.test(line)) {
       const label = line.match(/^\*\*\[(.*?)\]\*\*/)?.[1] ?? "";
-      blocks.push(<p key={i} className="mt-8"><Link href="/contacto" className="inline-flex min-h-11 items-center rounded-full bg-[#3A4FD1] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3245AC]">{label}</Link></p>); i++; continue;
+      blocks.push(<p key={i} className="mt-8"><Link href={english ? "/en/contact" : "/contacto"} className="inline-flex min-h-11 items-center rounded-full bg-[#3A4FD1] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3245AC]">{label}</Link></p>); i++; continue;
     }
     if (/^\*\*.*\?\*\*$/.test(line)) {
       blocks.push(<h3 key={i} className="mt-6 text-lg font-medium md:text-xl"><Inline text={line} /></h3>); i++; continue;
@@ -77,12 +76,12 @@ export function MiamiPage({ copy, english = false }: { copy: string; english?: b
   }
   return <>
     {schema.map((item, n) => <script key={n} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }} />)}
-    <main className="px-5 pb-20 pt-32 md:px-8 md:pt-44"><div className="mx-auto max-w-5xl">
-      <p className="mb-5 text-sm text-[#4F5359]"><Link href="/" className="hover:text-[#1F1E1C]">Avenza</Link> / Miami</p>
+    <div className="px-5 pb-20 pt-32 md:px-8 md:pt-44"><div className="mx-auto max-w-5xl">
+      <p className="mb-5 text-sm text-[#4F5359]"><Link href={english ? "/en" : "/"} className="hover:text-[#1F1E1C]">Avenza</Link> / Miami</p>
       <header className="max-w-4xl"><h1 className="h-display text-4xl md:text-7xl">{heading}</h1><p className="mt-5 text-sm text-[#4F5359]">{date}</p>
         <p className="mt-3 text-sm"><Link href={english ? "/miami/agente-ia-whatsapp" : "/en/miami/whatsapp-ai-agent"} className="underline underline-offset-4">{english ? "Español" : "English"}</Link></p>
       </header>
       <div className="mt-7">{blocks}</div>
-    </div></main>
+    </div></div>
   </>;
 }

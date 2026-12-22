@@ -1,15 +1,10 @@
 import { clinicas as c } from "@/lib/clinicas-copy";
 import { ClinicHero } from "@/components/ClinicHero";
 import { ClinicasTracker, ClinicPurchase, ClinicDemoLink } from "@/components/ClinicasTracker";
-import { OG_IMAGE } from "@/lib/site-metadata";
+import { landingMetadata } from "@/lib/landing-pages";
+import { LandingData } from "@/components/LandingData";
 
-const canonical = "https://avenza.io/clinicas";
-
-export const metadata = {
-  ...c.meta,
-  alternates: { canonical },
-  openGraph: { ...c.meta, locale: "es_EC", url: canonical, images: [OG_IMAGE] },
-};
+export const metadata = landingMetadata("clinics", "es");
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,6 +15,7 @@ const jsonLd = {
 export default function ClinicasPage() {
   return (
     <>
+    <LandingData name="clinics" lang="es" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ClinicasTracker />
       <div lang="es" className="mx-auto max-w-[1200px] px-5 pt-[var(--header-h)] md:px-8">

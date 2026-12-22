@@ -28,6 +28,7 @@ export function Masthead({ small, lang = "es" }: { small?: boolean; lang?: BlogL
   const today = posts[0]?.date ?? "2026-10-31";
   const n = posts.filter((p) => p.section === "Noticias").length, g = posts.length - n;
   const base = lang === "en" ? "/en/blog" : "/blog";
+  const archive = lang === "en" ? "/en/blog/archive" : "/blog/archivo";
   const t = lang === "en"
     ? { motto: "“AI and startups from around the world, explained for your company.”", sections: "Sections", all: "All", news: "News", guides: "Guides", edition: "Latest edition", founder: "Adrian Perez, founder" }
     : { motto: "“IA y startups del mundo, explicadas para tu compañía.”", sections: "Secciones", all: "Todas", news: "Noticias", guides: "Guías", edition: "Última edición", founder: "Adrian Perez, fundador" };
@@ -41,12 +42,12 @@ export function Masthead({ small, lang = "es" }: { small?: boolean; lang?: BlogL
         <h1 className={cls}>{BLOG_NAME[lang]}</h1>
       )}
       <nav className="np-data np-rule-t np-rule-b2" aria-label={t.sections}>
-        <Link href={`${base}#todas`}>{t.all} {posts.length}</Link><Link href={`${base}#guias`}>{t.guides} {g}</Link><Link href={`${base}#noticias`}>{t.news} {n}</Link>
-        <span>{t.edition} {dateShort(today, lang)}</span><a href="/blog/rss.xml">RSS</a><span>{t.founder}</span>
+        <Link href={`${archive}#todas`}>{t.all} {posts.length}</Link><Link href={`${archive}#guias`}>{t.guides} {g}</Link><Link href={`${archive}#noticias`}>{t.news} {n}</Link>
+        <span>{t.edition} {dateShort(today, lang)}</span><a href={lang === "en" ? "/en/blog/rss.xml" : "/blog/rss.xml"}>RSS</a><span>{t.founder}</span>
       </nav>
     </header>
   );
 }
 export function NpFooter({ lang = "es" }: { lang?: BlogLang }) {
-  return <footer className="np-foot np-meta np-rule-t"><span>{BLOG_NAME[lang]}</span><CalendlyLink className="">{lang === "en" ? "Avenza · Book a 30-minute call" : "Avenza · Agenda una llamada de 30 minutos"}</CalendlyLink><a href="/blog/rss.xml">RSS</a></footer>;
+  return <footer className="np-foot np-meta np-rule-t"><span>{BLOG_NAME[lang]}</span><CalendlyLink className="">{lang === "en" ? "Avenza · Book a 30-minute call" : "Avenza · Agenda una llamada de 30 minutos"}</CalendlyLink><a href={lang === "en" ? "/en/blog/rss.xml" : "/blog/rss.xml"}>RSS</a></footer>;
 }
