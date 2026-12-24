@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { snapshot } from "@/lib/portal/store.mjs";
 import type { infer as Infer } from "zod";
 
@@ -45,6 +45,7 @@ function Activity({ leads, end }: { leads: Data["leads"]; end: number }) {
 export default function Overview({ data, updated, demo }: { data: Data; updated: string; demo: boolean }) {
   const [selected, select] = useState(0);
   const [query, search] = useState("");
+  const conversationHeading = useRef<HTMLHeadingElement>(null);
   const leads = [...data.leads].sort((a, b) => Date.parse(b.created) - Date.parse(a.created));
   const current = leads[selected];
   const end = Date.parse(updated);
@@ -88,7 +89,11 @@ export default function Overview({ data, updated, demo }: { data: Data; updated:
             <input type="search" placeholder="Buscar leads" aria-label="Buscar leads" value={query} onChange={e => search(e.target.value)} /></div>
           <div className="scroll"><table><thead><tr><th>Nombre</th><th>Interés</th><th>Canal</th><th>Estado</th></tr></thead>
             <tbody>{visible.map(({ lead: l, index }) => <tr key={index} className={l === current ? "active" : ""}>
-              <td><a href="#panel1" onClick={() => select(index)}>{l.name}</a></td>
+              <td><a href="#panel1" onClick={event => {
+                event.preventDefault();
+                select(index);
+                conversationHeading.current?.focus();
+              }}>{l.name}</a></td>
               <td>{l.interest}</td><td>{l.channel}</td><td><span>{l.status}</span></td>
             </tr>)}</tbody></table></div>
           {!visible.length && <p>No hay leads para mostrar.</p>}
@@ -100,9 +105,9 @@ export default function Overview({ data, updated, demo }: { data: Data; updated:
         </section>
       </div>
       <div className="stack">
-        <section id="panel1"><h2>Conversación</h2>
+        <section id="panel1"><h2 ref={conversationHeading} tabIndex={-1}>Conversación</h2>
           {current && <><b>{current.name}</b><small>{current.channel} · {current.status}</small></>}
-          <div className="messages">{current?.messages.map((m, i) =>
+          <div className="messages" tabIndex={0} role="region" aria-label={current ? "Transcripción de " + current.name : "Transcripción"}>{current?.messages.map((m, i) =>
             <div className={m.sender} key={i}><small>{m.sender} · {stamp(m.at)}</small>{m.body}</div>)}
             {!current?.messages.length && <p>Sin mensajes.</p>}
           </div>
