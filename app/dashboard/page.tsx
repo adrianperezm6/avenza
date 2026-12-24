@@ -35,7 +35,7 @@ export default async function Portal({ searchParams }: {
     </section>
   </main>;
 
-  return <div className="shell">
+  return <div className="shell" id="inicio">
     <aside>
       {logo}
       <nav>{["Resumen", "Conversaciones", "Leads", "Agenda", "Catálogo"].map((name, i) =>

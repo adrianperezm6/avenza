@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     return back("?error=offline");
   }
 
-  const response = back("");
+  const response = back(signingOut ? "" : "#inicio");
   response.cookies.set("avenza-session", token ?? "", {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production",
     path: "/dashboard", maxAge: token ? lifetime : 0,

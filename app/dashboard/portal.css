@@ -65,7 +65,7 @@ td span,.note { background:#edf6ef; color:#26634c; padding:3px 8px; border-radiu
   aside { position:static; height:auto; padding:12px 20px; flex-direction:row; align-items:center; flex-wrap:wrap; justify-content:space-between; border-bottom:1px solid #eee }
   aside img,aside>div { margin:0; padding:0 }
   aside>div { text-align:right }
-  nav { order:3; width:100%; display:flex; overflow:auto }
+  nav { order:3; width:100%; display:flex; flex-wrap:wrap }
   .shell main { padding-top:18px }
 }
 @media(max-width:780px){
@@ -78,4 +78,22 @@ td span,.note { background:#edf6ef; color:#26634c; padding:3px 8px; border-radiu
   header small { font-size:12px }
   aside>div { max-width:52% }
   nav a { padding:8px 10px }
+}
+@media(max-width:560px){
+  .welcome { grid-template-columns:minmax(0,1fr); justify-items:center }
+  .welcome input,.row input { min-width:0; font-size:16px }
+  .shell { overflow-wrap:anywhere }
+  header { flex-direction:column; align-items:start; gap:4px }
+  header>div:last-child { text-align:left }
+  nav { justify-content:center; margin-top:6px }
+  nav a { padding:8px; margin:0; font-size:13px }
+  .row input { width:58% }
+  table,tbody { display:block }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  tbody tr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; padding:10px 6px; gap:6px; border-bottom:1px solid #eee }
+  td { border:none; padding:0; color:#595a5c }
+  td:first-child { color:#3447c0; font-size:14px }
+  td:last-child { grid-column:2; grid-row:1; text-align:right }
+  td:nth-child(3) { text-align:right }
+  td span { display:inline-block; text-align:center; white-space:normal }
 }

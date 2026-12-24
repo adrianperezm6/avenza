@@ -11,7 +11,7 @@ const submit = fields => fetch(url + "/session", {
 
 async function signIn(email) {
   const response = await submit({ email, password: process.env.PORTAL_DEMO_PASSWORD });
-  assert.equal(response.headers.get("location"), "/dashboard");
+  assert.equal(response.headers.get("location"), "/dashboard#inicio");
   const cookie = response.headers.get("set-cookie");
   assert.ok(cookie?.includes("HttpOnly") && cookie.includes("SameSite=lax"));
   return cookie.split(";")[0];

@@ -12,6 +12,7 @@ const time = new Intl.DateTimeFormat("es-EC", { timeZone: zone, hour: "2-digit",
 const day = (ms: number) => Math.floor((ms - 5 * 3600000) / msDay);
 const stamp = (value: string) => date.format(Date.parse(value)) + " · " + time.format(Date.parse(value));
 const msDay = 86400000;
+const searchable = (value: string) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function Activity({ leads, end }: { leads: Data["leads"]; end: number }) {
   const days = Array.from({ length: 30 }, (_, i) => end - (29 - i) * msDay);
@@ -70,8 +71,9 @@ export default function Overview({ data, updated, demo }: { data: Data; updated:
     ["Primera respuesta", responseTimes.length ? Math.round(responseTimes.reduce((a,b) => a+b) / responseTimes.length / 1000) + " s" : "—"],
     ["Resueltas por IA", outcomes.length ? Math.round(100 * outcomes.filter(l => l.resolvedByAgent).length / outcomes.length) + "%" : "—"],
   ];
+  const term = searchable(query.trim());
   const visible = leads.map((lead, index) => ({ lead, index })).filter(({ lead: l }) =>
-    [l.name, l.channel, l.interest, l.status].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+    searchable([l.name, l.channel, l.interest, l.status].join(" ")).includes(term));
 
   return <main id="panel0">
     <header><div><small>{demo ? "Datos de ejemplo · " : ""}{data.business}</small><h1>Resumen</h1></div>
