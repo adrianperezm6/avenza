@@ -17,7 +17,8 @@ function Activity({ leads, end }: { leads: Data["leads"]; end: number }) {
   const days = Array.from({ length: 30 }, (_, i) => end - (29 - i) * msDay);
   const totals = new Map<number, number>();
   for (const lead of leads) {
-    for (const key of new Set(lead.messages.map(m => day(Date.parse(m.at))))) {
+    const timestamps = lead.messages.map(m => Date.parse(m.at)).filter(at => at <= end);
+    for (const key of new Set(timestamps.map(day))) {
       totals.set(key, (totals.get(key) ?? 0) + 1);
     }
   }
@@ -34,7 +35,7 @@ function Activity({ leads, end }: { leads: Data["leads"]; end: number }) {
       <polygon points={"0,110 " + line + " 580,110"} fill="url(#fill)" />
       <polyline points={line} fill="none" stroke="#3A4FD1" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       {counts.map((n, i) => <rect key={i} x={i * 20 - 10} y="0" width="20" height="110" fill="transparent">
-        <title>{date.format(days[i])}: {n}</title></rect>)}
+        <title>{date.format(days[i]) + ": " + n}</title></rect>)}
     </svg>
     <div className="axis">{[0, 10, 20, 29].map(i => <small key={i}>{date.format(days[i])}</small>)}</div>
   </section>;
@@ -74,7 +75,7 @@ export default function Overview({ data, updated, demo }: { data: Data; updated:
 
   return <main id="panel0">
     <header><div><small>{demo ? "Datos de ejemplo · " : ""}{data.business}</small><h1>Resumen</h1></div>
-      <div>Últimos 30 días<small>Actualizado: {stamp(updated)} (EC)</small></div></header>
+      <div>{date.format(start)} – {date.format(end)} · 30 días<small>Actualizado: {stamp(updated)} (EC)</small></div></header>
     <div className="stats">{stats.map(([label, value]) =>
       <section key={label}><small>{label}</small><strong>{value}</strong></section>)}</div>
     <div className="columns">

@@ -44,6 +44,7 @@ test("local production server isolates two customers and revokes logout", { skip
   const restaurant = await signIn("brasa@example.test");
   const a = await page(clinic, "?email=brasa@example.test");
   const b = await page(restaurant, "?email=sonrisa@example.test");
+  assert.equal(a.match(/<rect [^>]*><title>[^<]+: \d+<\/title>/g)?.length, 30);
   for (const marker of ["Andrea Molina", "Blanqueamiento", "Dra. Paula Ríos"]) {
     assert.ok(a.includes(marker) && !b.includes(marker), marker);
   }
