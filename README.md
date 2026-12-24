@@ -51,7 +51,7 @@ npm run dev
 
 ### Try two local accounts
 
-Use a disposable database only. Start it locally, set the following values in your ignored .env.local (generate a random demo-only password of 12–256 characters), and run:
+Use a disposable database only. Start it locally, set the following values in your ignored .env.local (generate a demo-only password with `openssl rand -hex 24`; use only letters, digits, hyphens and underscores to avoid environment expansion), and run:
 
 ```sh
 docker run -d --name avenza-db -e POSTGRES_PASSWORD=localdev -p 127.0.0.1:5432:5432 postgres:16-alpine

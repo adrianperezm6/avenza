@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { db, localDemo, passwordHash, snapshot } from "../lib/portal/store.mjs";
 
-if (!localDemo() || process.env.PORTAL_DEMO_PASSWORD.length < 12) {
-  throw new Error("Use a dedicated local database and a demo password of at least 12 characters.");
+if (!localDemo() || !/^[A-Za-z0-9_-]{12,256}$/.test(process.env.PORTAL_DEMO_PASSWORD)) {
+  throw new Error("Use a dedicated local database and a demo password generated with openssl rand -hex 24.");
 }
 
 function example(restaurant) {
