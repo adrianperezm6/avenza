@@ -4,7 +4,7 @@ import "./portal.css";
 export const metadata = {
   title: "Portal de clientes | Avenza",
   robots: { index: false, follow: false },
-  referrer: "no-referrer",
+  referrer: "same-origin",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

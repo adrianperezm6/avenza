@@ -76,6 +76,7 @@ test("local production server isolates two customers and revokes logout", { skip
   assert.equal(denied.headers.get("location"), "/dashboard?error=login");
   assert.ok(!denied.headers.has("set-cookie"));
   const anonymous = await page();
+  assert.match(anonymous, /<meta name="referrer" content="same-origin"\s*\/?\s*>/);
   assert.ok(anonymous.includes("Iniciar sesión") && !anonymous.includes("Andrea Molina"));
 
   const clinic = await signIn("sonrisa@example.test");
