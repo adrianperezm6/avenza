@@ -47,7 +47,14 @@ npm run dev
 
 ## Customer portal
 
-`/dashboard` is a private Spanish-language page with no marketing analytics. It uses one login per business. Set **server-only** `PORTAL_DATABASE_URL` to a dedicated PostgreSQL database, run `node --env-file=.env.local scripts/portal.mjs init` once, and rebuild to show the marketing footer link. Use a pooled TLS connection with certificate verification for production, separate preview/production databases, HTTPS, and edge rate limiting for POST /dashboard/session. Never use NEXT_PUBLIC variables for database credentials.
+`/dashboard` is a private Spanish-language page with no marketing analytics. It uses one login per business.
+
+### Before enabling customers on Vercel
+
+1. Use separate preview and production PostgreSQL databases and a pooled TLS connection with certificate verification. Export the **server-only** `PORTAL_DATABASE_URL` in a trusted operator shell and run `node scripts/portal.mjs init` before deploying, including on existing portal databases to install the login-limit table. Never expose credentials via NEXT_PUBLIC variables.
+2. Serve directly over HTTPS on Vercel with system environment variables enabled. Sign-in requires `VERCEL=1` and a single platform-supplied [x-vercel-forwarded-for](https://vercel.com/docs/headers/request-headers#x-vercel-forwarded-for) IP. Missing or ambiguous values fail closed. Do not place another proxy in front without verifying that distinct client addresses reach Vercel. Non-Vercel mode is only for local development with a loopback database.
+3. Before launch configure Vercel Firewall rate limiting for POST /dashboard/session per source IP across accounts (start at 30 requests/minute, adjust for shared networks). Monitor throttling. The application separately allows ten attempts per normalized email and source IP per ten minutes. Successful login clears only that pair. A shared network can still share a limit for the same account.
+4. Set PORTAL_DATABASE_URL in the matching Vercel environment, rebuild to show the footer link, and verify sign-in, logout and account separation on a staging deployment before production. Do not enable the local demo on hosted deployments.
 
 ### Try two local accounts
 
@@ -93,7 +100,7 @@ node scripts/portal.mjs import customer@example.com /private/business.json
 node scripts/portal.mjs reset customer@example.com
 ```
 
-Create refuses existing addresses. Import replaces one account's entire snapshot; verify the address and file match before importing. Reset changes the password and revokes all sessions. Logins use salted scrypt, a ten-attempt window per account and eight-hour revocable cookies.
+Create refuses existing addresses. Import replaces one account's entire snapshot; verify the address and file match before importing. Reset changes the password and revokes all sessions. Logins use salted scrypt and eight-hour revocable cookies.
 
 This is a read-only snapshot, not live CRM, calendar or messaging sync. The 30-day metrics end at import time (mainland Ecuador); response time averages the first reply, and resolution rates count only conversations with a reported outcome. Keep snapshots small enough to render in one page. Do not import medical or other regulated information without appropriate privacy and hosting controls.
 

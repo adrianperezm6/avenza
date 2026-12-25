@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { snapshot, localDemo } from "../lib/portal/store.mjs";
+import { createHash } from "node:crypto";
+import { db, snapshot, localDemo, login, loginSource, logout } from "../lib/portal/store.mjs";
 
 const url = "http://127.0.0.1:3000/dashboard";
 const submit = fields => fetch(url + "/session", {
@@ -31,6 +32,43 @@ test("import rejects incomplete snapshots and invalid dates", () => {
   assert.throws(() => snapshot.parse({ ...data, appointments: [
     { name: "Example", service: "Example", status: "Confirmed", at: "Monday" },
   ] }));
+});
+
+test("Vercel login requires an unambiguous platform address", t => {
+  const original = process.env.VERCEL;
+  t.after(() => {
+    if (original === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = original;
+  });
+  process.env.VERCEL = "1";
+  const headers = new Headers({ "x-forwarded-for": "192.0.2.2" });
+  assert.throws(() => loginSource(headers));
+  headers.set("x-vercel-forwarded-for", "192.0.2.3, 192.0.2.4");
+  assert.throws(() => loginSource(headers));
+  headers.set("x-vercel-forwarded-for", "192.0.2.3");
+  assert.equal(loginSource(headers), "192.0.2.3");
+});
+
+test("an exhausted source does not block another source on the same account", { skip: !localDemo() }, async t => {
+  const sql = db();
+  const email = "sonrisa@example.test";
+  const password = process.env.PORTAL_DEMO_PASSWORD;
+  const source = "192.0.2.10";
+  const bucket = createHash("sha256").update(source + ":" + email).digest("hex");
+  t.after(async () => {
+    await sql`DELETE FROM portal_login_limits WHERE bucket = ${bucket}`;
+    await sql.end();
+  });
+  await sql`INSERT INTO portal_login_limits VALUES (${bucket}, 10, now() + interval '10 minutes')`;
+  assert.equal(await login(email, password, source), null);
+  const session = await login(email, password, "192.0.2.11");
+  assert.ok(session);
+  await logout(session);
+  assert.equal(await login(email, password, source), null);
+  await sql`UPDATE portal_login_limits SET retry_at = now() WHERE bucket = ${bucket}`;
+  const renewed = await login(email, password, source);
+  assert.ok(renewed);
+  await logout(renewed);
 });
 
 test("local production server isolates two customers and revokes logout", { skip: !localDemo() }, async () => {

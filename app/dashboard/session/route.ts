@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { lifetime, localDemo, login, logout } from "@/lib/portal/store.mjs";
+import { lifetime, localDemo, login, loginSource, logout } from "@/lib/portal/store.mjs";
 
 export async function POST(request: NextRequest) {
   if (request.headers.get("sec-fetch-site") !== "same-origin") {
@@ -15,9 +15,10 @@ export async function POST(request: NextRequest) {
   try {
     if (!signingOut) {
       const demo = form.get("demo");
+      const source = loginSource(request.headers);
       token = localDemo() && (demo === "brasa" || demo === "sonrisa")
-        ? await login(demo + "@example.test", process.env.PORTAL_DEMO_PASSWORD)
-        : await login(form.get("email"), form.get("password"));
+        ? await login(demo + "@example.test", process.env.PORTAL_DEMO_PASSWORD, source)
+        : await login(form.get("email"), form.get("password"), source);
       if (!token) return back("?error=login");
     }
     await logout(request.cookies.get("avenza-session")?.value);

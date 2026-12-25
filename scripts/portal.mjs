@@ -12,11 +12,15 @@ async function run() {
       email text NOT NULL UNIQUE,
       salt text NOT NULL,
       password_hash text NOT NULL,
-      attempts integer NOT NULL DEFAULT 0,
-      retry_at timestamptz NOT NULL DEFAULT now(),
       data jsonb NOT NULL,
       updated timestamptz NOT NULL DEFAULT now()
     )`;
+    await sql`CREATE TABLE IF NOT EXISTS portal_login_limits (
+      bucket text PRIMARY KEY,
+      attempts integer NOT NULL,
+      retry_at timestamptz NOT NULL
+    )`;
+    await sql`CREATE INDEX IF NOT EXISTS portal_limits_expiry ON portal_login_limits (retry_at)`;
     await sql`CREATE TABLE IF NOT EXISTS portal_sessions (
       digest text PRIMARY KEY,
       account_id uuid NOT NULL REFERENCES portal_accounts ON DELETE CASCADE,
@@ -31,7 +35,7 @@ async function run() {
     if (command === "reset") {
       await sql.begin(async tx => {
         const [row] = await tx`UPDATE portal_accounts
-          SET salt = ${salt}, password_hash = ${hash}, attempts = 0
+          SET salt = ${salt}, password_hash = ${hash}
           WHERE email = ${email} RETURNING id`;
         if (!row) throw new Error("Unknown account");
         await tx`DELETE FROM portal_sessions WHERE account_id = ${row.id}`;
