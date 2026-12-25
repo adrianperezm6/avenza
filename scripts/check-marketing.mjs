@@ -32,6 +32,7 @@ for (let start = 0; start < paths.length; start += 4) {
     for (const [, href] of html.matchAll(/<a [^>]*?href="(\/[^"]*)"/g)) {
       const target = new URL(href, origin).pathname;
       if (target.startsWith("/media/")) media.add(target);
+      else if (target === "/dashboard") assert(!paths.includes(target), "Private dashboard in sitemap");
       else assert(paths.includes(target), path + " to " + href);
     }
     for (const [, src] of html.matchAll(/(?:src|poster)="(\/(?:marketing|media)\/[^"]+)"/g)) {
