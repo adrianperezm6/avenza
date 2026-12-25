@@ -13,6 +13,8 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.110",
     "@amplitude/analytics-browser": "^2.49.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "@vercel/analytics": "^2.0.1",
     "ai": "^5.0.0",
     "geist": "^1.9.0",
