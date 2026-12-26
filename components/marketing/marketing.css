@@ -1,6 +1,7 @@
 @layer theme, base, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "./styles.css" layer(base);
+@import "./home.css" layer(base);
 @import "./solutions.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../ChatWidget.tsx";
