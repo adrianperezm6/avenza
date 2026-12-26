@@ -85,57 +85,6 @@ The command hashes the deal ID locally and sends the stage with a stable [Amplit
 
 Run `node --test scripts/clinic.test.mjs` to verify the settings and dry-run logic locally.
 
-## Customer panel
-
-Customers sign in at `/panel` to read their WhatsApp conversations and see their metrics. `/panel/demo` shows the same screens with fictional data and needs no account or settings. The panel is Spanish by default with an English switch, is not indexed, and loads neither the chat widget nor Amplitude.
-
-| Part | Where |
-| --- | --- |
-| Tables, access rules and `ingest_message` | `supabase/migrations` |
-| Metrics, copy, demo data and database access | `lib/panel` |
-| Screens | `app/(panel)` and `components/panel` |
-| Customer messages from Meta | `POST /api/whatsapp/webhook` |
-| Replies sent by an agent | `POST /api/panel/messages` |
-
-A conversation ends after 24 hours without messages. Row Level Security limits each user to their own companies. The only thing they can change is the result of a conversation, and the appointments and sales metric counts those marks.
-
-### Set up
-
-1. Create a Supabase project and run the SQL in `supabase/migrations`.
-2. In Supabase, turn off public sign-ups, set up an SMTP sender, and put `{{ .Token }}` in the Magic Link email template so customers receive a code.
-3. Fill in the panel variables from `.env.local.example` in the hosting environment.
-4. In the Meta app, set the WhatsApp callback URL to `https://avenza.io/api/whatsapp/webhook` with your verify token. Subscribe to `messages`, and to `smb_message_echoes` for coexistence numbers. Check first that no other service uses the callback URL.
-
-### Add a customer
-
-Invite the user in Supabase (Authentication > Users), then run this with their details:
-
-```sql
-with c as (
-  insert into companies (name, locale, timezone, opens, closes, open_days)
-  values ('Company name', 'es', 'America/Guayaquil', '09:00', '18:00', '{1,2,3,4,5}') returning id
-), n as (
-  insert into whatsapp_numbers (phone_number_id, company_id, display_phone)
-  select 'META_PHONE_NUMBER_ID', id, '+593...' from c
-)
-insert into company_members (company_id, user_id)
-select c.id, u.id from c, auth.users u where u.email = 'customer@example.com';
-```
-
-Messages that arrive before the number is registered are not stored. Deleting a row in `contacts` deletes that person's conversations and messages.
-
-### Report agent replies
-
-Meta's webhook does not include messages sent through the API, so an agent must report each reply after sending it. Use the message ID that Meta returns. Repeating a call is safe.
-
-```bash
-curl -X POST https://avenza.io/api/panel/messages \
-  -H "Authorization: Bearer $PANEL_INGEST_SECRET" -H "Content-Type: application/json" \
-  -d '{"phone_number_id":"META_PHONE_NUMBER_ID","to":"593991234567","message_id":"wamid...","text":"Reply text"}'
-```
-
-Add `"sender":"person"` when a person sent it. Run `node --test scripts/panel.test.mjs` to check the metrics and the webhook parser.
-
 ## Building for Production
 
 Build the static site:
