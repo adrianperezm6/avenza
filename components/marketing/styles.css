@@ -144,11 +144,9 @@ h1{font-size:clamp(3.85rem,6.35vw,5.95rem);line-height:1.015;margin:23px 0 22px;
 .related h3{text-align:center;font-size:1.5rem;margin-bottom:22px;letter-spacing:-.03em}
 .related>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .related a{width:auto;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.94rem;font-weight:500}
-.how{max-width:1130px}
 .photo{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);height:clamp(530px,45vw,600px);display:flex;align-items:end;justify-content:center;padding:38px;background:#293643}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .photo .btn{background:white}
-.steps{margin:31px 0}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{display:flex;align-items:center;gap:15px;list-style:none;padding:21px 0;line-height:1.4;letter-spacing:-.024em;font-weight:550;font-size:1.15rem}
@@ -158,7 +156,6 @@ summary span{font-size:.93rem;color:var(--brand);font-variant-numeric:tabular-nu
 summary .i{margin-left:auto;transition:transform .2s}
 details[open] summary .i{transform:rotate(180deg)}
 details p{padding:0 20px 21px 0;font-size:1.02rem}
-.steps details p{padding-left:34px}
 #results{background:var(--ink);color:white}
 #results .wrap{max-width:1100px}
 
@@ -275,11 +272,9 @@ details p{padding:0 20px 21px 0;font-size:1.02rem}
  .related>div{gap:8px}
  .related a{font-size:.875rem;padding:12px 9px;gap:6px}
  .related .i{height:17px;width:17px}
- .how,.faq,#results .split-layout,.prices{max-width:540px}
+ .faq,#results .split-layout,.prices{max-width:540px}
  .photo{order:2;height:370px}
  .photo img{object-position:50% 37%}
- .steps{margin:22px 0}
- .how .btn{align-self:flex-start}
  .photo .btn{align-self:flex-end}
  .report{padding:24px}
  .report a{padding-inline:14px}
