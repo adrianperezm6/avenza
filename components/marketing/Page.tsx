@@ -36,7 +36,7 @@ export function metadataFor(path: string): Metadata {
 export function MarketingPage({ path }: { path: string }) {
   const page = pages.get(path);
   if (!page) notFound();
-  if (page.id === "home") preload("/marketing/valley.webp", { as: "image" });
+  if (page.id === "home") preload("/marketing/valley-night.webp", { as: "image" });
   const { id, lang } = page;
   const en = lang === "en";
   const [name, description] = search[id][lang];

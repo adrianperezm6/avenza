@@ -1,0 +1,112 @@
+/* Homepage. The page runs from a closed clinic at 21:47 to the next morning. */
+.home{--night:#0d1940;--night-text:#e9eefb;--ease-out:cubic-bezier(.23,1,.32,1)}
+
+/* 21:47 */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--night) url(/marketing/valley-night.webp) right bottom/cover no-repeat;color:#fff}
+.hero-inner{display:grid;grid-template-columns:56% 44%;min-height:clamp(620px,47vw,720px)}
+.intro{align-self:center;padding-block:64px 84px;position:relative;z-index:1}
+.intro h1{margin:0 0 24px}
+.home .hero h1 em{color:inherit}
+.intro p{font-size:clamp(1.12rem,1.41vw,1.25rem);line-height:1.55;max-width:27em;color:var(--night-text)}
+.intro .ctas{margin:32px 0 22px;gap:14px 26px}
+.intro .offer{font-size:1rem}
+/* The brand blue sits too close to the night sky, so the main action is white here. */
+.hero .btn.primary{background:#fff;color:var(--ink)}
+.hero .btn.primary .wa{filter:none}
+.btn.on-night{padding-inline:0;color:#fff;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:6px}
+.hero .illustration{--angle:0deg}
+.hero .device{box-shadow:0 0 0 1.5px #353a3c,inset 0 0 0 1px #eee,inset 0 0 0 3px #0007,0 26px 70px #050b24b0}
+.hero .today{white-space:nowrap}
+.hero :focus-visible{outline-color:#fff;box-shadow:0 0 0 7px var(--brand)}
+
+/* 8:00 */
+.opening{padding-block:clamp(72px,8vw,120px) clamp(56px,6vw,88px)}
+.opening-head{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 8%;align-items:end}
+.opening-head h2{max-width:11em}
+.requests,.setup-steps,.connects ul{list-style:none;margin:0;padding:0}
+.requests{margin-top:clamp(36px,4vw,60px);border-bottom:1px solid var(--line)}
+.requests a{display:grid;grid-template-columns:minmax(120px,.42fr) 1.35fr 1fr;gap:8px 32px;align-items:baseline;border-top:1px solid var(--line);padding-block:28px}
+.requests time{font:400 clamp(1.9rem,2.7vw,2.5rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--brand)}
+.requests h3{font-size:1rem;font-weight:560;line-height:1.4}
+.requests .asked{font-size:1.2rem;line-height:1.4;color:var(--ink);margin-top:2px}
+.ready b,.ready span{display:block;line-height:1.45}
+.ready b{font-weight:560;text-wrap:balance}
+.ready span{color:var(--muted);margin-top:4px}
+.requests-note{font-size:.94rem;margin-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.requests-note a{color:var(--brand);font-weight:530;text-decoration:underline;text-underline-offset:4px;padding-block:4px}
+.connects{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 40px;margin-top:clamp(52px,6vw,84px)}
+.connects h3{font-size:1.075rem;font-weight:450;color:var(--text);line-height:1.4}
+.connects ul{display:flex;align-items:center;flex-wrap:wrap;gap:16px clamp(24px,3vw,44px)}
+.connects li{display:flex;align-items:center;gap:9px;font-weight:530;color:#42505c}
+.connects .wa{width:28px;height:28px}
+
+/* 48 hours */
+.setup{background:var(--brand-tint);padding-block:clamp(72px,8vw,120px)}
+.setup-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px 10%;align-items:start}
+.setup-offer{position:sticky;top:calc(var(--height) + 40px)}
+.setup-offer p{margin-top:18px;max-width:29em}
+.setup-offer .price{margin-top:34px;color:var(--ink)}
+.price b{font:400 clamp(3.2rem,5vw,4.5rem)/1 var(--display);letter-spacing:-.02em;margin-right:8px}
+.setup-offer .btn{margin-top:28px}
+.setup-steps li+li{border-top:1px solid var(--brand-line);margin-top:30px;padding-top:30px}
+.setup-steps h3{font-family:var(--display);font-size:clamp(1.6rem,2.1vw,1.95rem);letter-spacing:-.01em}
+.setup-steps p{margin-top:10px;max-width:36em}
+
+/* Morning */
+.morning{background:linear-gradient(90deg,#ffffff80,#ffffff1a),url(/marketing/valley.webp) right bottom/cover no-repeat}
+.morning-grid{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(36px,7vw,104px);align-items:center;padding-block:clamp(64px,7vw,104px)}
+.morning img:not(.wa){width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:var(--radius)}
+.morning h2{font-size:clamp(2.9rem,5vw,4.5rem)}
+.morning p{max-width:31em;margin:18px 0 30px;color:#363a42}
+
+@media(hover:hover) and (pointer:fine){
+ .hero .btn.primary:hover{background:var(--brand-tint);color:var(--ink)}
+ .btn.on-night:hover{color:#fff;text-decoration-color:#fff;transform:none}
+ .requests a:hover .asked,.requests a:hover b{color:var(--brand)}
+ .requests-note a:hover{color:var(--brand-hover)}
+}
+
+/* The one authored moment: the assistant answers while the clinic is closed. */
+@media(prefers-reduced-motion:no-preference){
+ .hero .bubble{animation:arrive .42s var(--ease-out) backwards;transform-origin:0 0}
+ .hero .bubble.out{transform-origin:100% 0}
+ .hero .bubble:nth-of-type(2){animation-delay:.9s}
+ .hero .bubble:nth-of-type(3){animation-delay:1.9s}
+ .hero .bubble:nth-of-type(4){animation-delay:2.8s}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(8px) scale(.97)}}
+
+@media(max-width:960px){
+ .hero-inner{min-height:560px}
+ .intro p{font-size:1.075rem;max-width:95%}
+ .intro .ctas{gap:8px 20px}
+ .requests a{grid-template-columns:104px 1.2fr 1fr;gap:8px 20px}
+ .setup-grid{gap:40px 6%}
+}
+@media(min-width:761px) and (max-width:850px){
+ .hero-inner{min-height:530px}
+}
+@media(max-width:760px){
+ .hero{background-position:82% bottom}
+ .hero-inner{display:block;min-height:0}
+ .intro{padding:52px 0 0}
+ .intro h1{margin-bottom:18px}
+ .intro p{max-width:27em}
+ .intro .ctas{margin:26px 0 16px}
+ .home .ctas{justify-content:flex-start}
+ .intro .offer{font-size:.94rem;text-wrap:balance}
+ .opening-head,.setup-grid,.morning-grid{grid-template-columns:1fr}
+ .requests a{grid-template-columns:76px 1fr;gap:12px 16px;padding-block:24px}
+ .requests time{font-size:1.75rem}
+ .requests .asked{font-size:1.12rem}
+ .ready{grid-column:2}
+ .setup-offer{position:static}
+ .morning{background:linear-gradient(#ffffffa6,#ffffff40),url(/marketing/valley.webp) 85% bottom/cover no-repeat}
+ .morning-grid{gap:30px}
+ .morning img:not(.wa){max-width:220px}
+}
+:lang(en) .requests a{grid-template-columns:minmax(150px,.5fr) 1.35fr 1fr}
+@media(max-width:760px){
+ :lang(en) .requests a{grid-template-columns:1fr}
+ :lang(en) .ready{grid-column:1}
+}
