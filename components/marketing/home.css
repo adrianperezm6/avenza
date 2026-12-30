@@ -19,6 +19,17 @@
 .hero .today{white-space:nowrap}
 .hero :focus-visible{outline-color:#fff;box-shadow:0 0 0 7px var(--brand)}
 
+/* One-minute film, opened from the hero link or the phone */
+.phone-demo{position:relative;display:grid}
+.film-play{position:absolute;left:52%;bottom:20px;translate:-50% 0;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--brand);color:#fff;box-shadow:0 0 0 6px #ffffffd9,0 14px 34px #050b2466;transition:scale .2s var(--ease-out)}
+.film-play .i{width:30px;height:30px}
+.film{position:fixed;inset:0;margin:auto;padding:0;border:0;background:#000;border-radius:20px;overflow:hidden;width:min(calc(100vw - 32px),calc((100dvh - 48px)*9/16));max-width:none;max-height:none}
+.film::backdrop{background:#050b24d9}
+.film video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.film .iconbtn{position:absolute;top:10px;right:10px;z-index:1;display:flex;background:#0d1940;color:#fff}
+.film .iconbtn:hover{background:var(--brand)}
+html:has(.film[open]){overflow:hidden}
+
 /* 8:00 */
 .opening{padding-block:clamp(72px,8vw,120px) clamp(56px,6vw,88px)}
 .opening-head{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 8%;align-items:end}
@@ -60,6 +71,7 @@
 .morning p{max-width:31em;margin:18px 0 30px;color:#363a42}
 
 @media(hover:hover) and (pointer:fine){
+ .film-play:hover{scale:1.06}
  .hero .btn.primary:hover{background:var(--brand-tint);color:var(--ink)}
  .btn.on-night:hover{color:#fff;text-decoration-color:#fff;transform:none}
  .requests a:hover .asked,.requests a:hover b{color:var(--brand)}
