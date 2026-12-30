@@ -72,6 +72,23 @@ function attachControls() {
       openCalendlyPopup(link.href);
     }, options);
   }
+  const film = document.querySelector<HTMLDialogElement>("dialog.film");
+  const filmVideo = film?.querySelector("video");
+  if (film && filmVideo) {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-film]")) {
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        film.showModal();
+        // If the browser refuses to start it, the native controls are still there.
+        filmVideo.play().catch(() => {});
+      }, options);
+    }
+    film.querySelector("button")?.addEventListener("click", () => film.close(), options);
+    // The dialog has no padding, so a click on the element itself is a click on the backdrop.
+    film.addEventListener("click", event => { if (event.target === film) film.close(); }, options);
+    film.addEventListener("close", () => filmVideo.pause(), options);
+  }
   const video = document.querySelector("video");
   if (video) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
