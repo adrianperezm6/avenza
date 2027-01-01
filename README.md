@@ -45,6 +45,65 @@ npm run dev
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
+## Customer portal
+
+`/dashboard` is a private Spanish-language page with no marketing analytics. It uses one login per business.
+
+### Before enabling customers on Vercel
+
+1. Use separate preview and production PostgreSQL databases and a pooled TLS connection with certificate verification. Export the **server-only** `PORTAL_DATABASE_URL` in a trusted operator shell and run `node scripts/portal.mjs init` before deploying, including on existing portal databases to install the login-limit table. Never expose credentials via NEXT_PUBLIC variables.
+2. Serve directly over HTTPS on Vercel with system environment variables enabled. Sign-in requires `VERCEL=1` and a single platform-supplied [x-vercel-forwarded-for](https://vercel.com/docs/headers/request-headers#x-vercel-forwarded-for) IP. Missing or ambiguous values fail closed. Do not place another proxy in front without verifying that distinct client addresses reach Vercel. Non-Vercel mode is only for local development with a loopback database.
+3. Before launch configure Vercel Firewall rate limiting for POST /dashboard/session per source IP across accounts (start at 30 requests/minute, adjust for shared networks). Monitor throttling. The application separately allows ten attempts per normalized email and source IP per ten minutes. Successful login clears only that pair. A shared network can still share a limit for the same account.
+4. Set PORTAL_DATABASE_URL in the matching Vercel environment, rebuild to show the footer link, and verify sign-in, logout and account separation on a staging deployment before production. Do not enable the local demo on hosted deployments.
+
+### Try two local accounts
+
+Use a disposable database only. Start it locally, set the following values in your ignored .env.local (generate a demo-only password with `openssl rand -hex 24`; use only letters, digits, hyphens and underscores to avoid environment expansion), and run:
+
+```sh
+docker run -d --name avenza-db -e POSTGRES_PASSWORD=localdev -p 127.0.0.1:5432:5432 postgres:16-alpine
+# PORTAL_DATABASE_URL=postgres://postgres:localdev@127.0.0.1:5432/postgres
+# PORTAL_DEMO_PASSWORD=<random local value>
+node --env-file=.env.local scripts/portal.mjs init
+node --env-file=.env.local scripts/portal-demo.mjs
+npm run dev
+```
+
+Open http://localhost:3000/dashboard, choose a business, then sign out to switch. The buttons require a loopback database and are disabled on Vercel. Never configure PORTAL_DEMO_PASSWORD outside a disposable local environment. With the server running, `node --env-file=.env.local --test scripts/portal.test.mjs` checks both logins, customer isolation and sign-out.
+
+### Provision and refresh
+
+Create one JSON snapshot per business outside the repository. Each lead represents one conversation. Use ISO timestamps with offsets, USD prices and empty arrays for missing collections. Optional fields: handoff and resolvedByAgent. Include only data this customer may see.
+
+```json
+{
+  "business": "Clínica Ejemplo",
+  "leads": [{
+    "name": "Ana", "interest": "Consulta", "channel": "WhatsApp",
+    "status": "Agendada", "created": "2026-12-23T14:00:00Z",
+    "messages": [
+      {"sender":"cliente","body":"¿Hay disponibilidad?","at":"2026-12-23T14:00:00Z"},
+      {"sender":"agente","body":"Sí, mañana.","at":"2026-12-23T14:00:08Z"}
+    ],
+    "resolvedByAgent": true
+  }],
+  "appointments": [{"name":"Ana","service":"Consulta","at":"2026-12-24T14:00:00Z","status":"Confirmada"}],
+  "services": [{"name":"Consulta","price":25}]
+}
+```
+
+Use sender `cliente`, `agente` or `equipo`. Supply a unique password via PORTAL_PASSWORD in the operator process only (not command arguments). With PORTAL_DATABASE_URL exported:
+
+```sh
+node scripts/portal.mjs create customer@example.com /private/business.json
+node scripts/portal.mjs import customer@example.com /private/business.json
+node scripts/portal.mjs reset customer@example.com
+```
+
+Create refuses existing addresses. Import replaces one account's entire snapshot; verify the address and file match before importing. Reset changes the password and revokes all sessions. Logins use salted scrypt and eight-hour revocable cookies.
+
+This is a read-only snapshot, not live CRM, calendar or messaging sync. The 30-day metrics end at import time (mainland Ecuador); response time averages the first reply, and resolution rates count only conversations with a reported outcome. Keep snapshots small enough to render in one page. Do not import medical or other regulated information without appropriate privacy and hosting controls.
+
 ## Clinic sales flow
 
 Send Spanish clinic prospects to [avenza.io/clinicas](https://avenza.io/clinicas). A visit to `/?utm_campaign=clinicas` also opens that page and keeps the campaign parameters. The English language and US campaign rules take precedence. The short video is a simulation with a transcript. Keep prospect-specific demos private.

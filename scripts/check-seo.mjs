@@ -91,8 +91,13 @@ async function inspect(path) {
 const all = [...entries.keys()];
 for (let i = 0; i < all.length; i += 4) await Promise.all(all.slice(i, i + 4).map(inspect));
 const reached = new Set(["/"]);
+if ([...links.values()].flat().some(url => url.pathname === "/dashboard")) {
+  assert(!entries.has("/dashboard"));
+  assert.match(await read("/dashboard"), /name="robots" content="[^"]*noindex/);
+}
 for (const path of reached) {
   for (const url of links.get(path)) {
+    if (url.pathname === "/dashboard") continue;
     if (url.pathname.endsWith(".xml") || url.pathname.startsWith("/media/")) continue;
     assert(entries.has(url.pathname), path + " broken internal URL " + url.href);
     if (url.hash) assert(htmlFor.get(url.pathname).includes('id="' + url.hash.slice(1) + '"'), path + " broken anchor " + url.href);
